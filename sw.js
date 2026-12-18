@@ -1,5 +1,5 @@
 const PREFIX='hvatay-ru-test-shell-';
-const CACHE=PREFIX+'1.0.0-ru-test.1';
+const CACHE=PREFIX+'1.0.0-ru-test.2';
 const scope=new URL(self.registration.scope);
 const safe=scope.origin==='https://dashatemn.github.io'&&scope.pathname==='/hvatay-edu-ru-test/';
 const assets=['./','./index.html','./manifest.json','./icon.png','./version.json'];
