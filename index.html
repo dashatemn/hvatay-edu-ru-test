@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4d57c8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Хватай Еду · RU TEST</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#233e35;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:620px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 20px 40px}
+header{font-weight:800;letter-spacing:2px}h1{font-size:38px;letter-spacing:-1.6px;margin:20px 0 4px}.muted,small{color:#65756b}
+section{background:#fff;padding:16px;border-radius:22px;margin:12px 0;box-shadow:0 6px 16px rgba(35,62,53,.05)}
+button,input,select{font:inherit;border:1px solid #d5ddd2;border-radius:14px;padding:12px;min-width:0}
+button{background:#233e35;color:#fff;cursor:pointer}button.light{background:#e5e9df;color:#233e35}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select{background:white;color:#233e35}
+form,.row{display:flex;gap:8px;align-items:center;margin:10px 0}form input:first-child,.grow,#lists{flex:1;min-width:0}
+#qty{width:90px}#cat{width:100%}h2{font-size:14px;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+progress{width:100%;accent-color:#527f65}ul{padding:0;margin:0;list-style:none}
+li{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #eee}li:last-child{border-bottom:none}
+li input{width:22px;height:22px;accent-color:#233e35}li.done .grow{text-decoration:line-through;color:#788377}
+li .grow{overflow-wrap:anywhere}.actions{display:flex;gap:6px}
+li button{padding:7px 10px;border-radius:12px}
+#filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.filter{background:white;color:#233e35;padding:9px 4px;font-size:11px;overflow-wrap:anywhere;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.filter[aria-pressed=true]{background:#d6e4d6;border:2px solid #527f65}
+.filter .label{text-align:center;line-height:1.15}
+.vector{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.vector svg{display:block}.thumb{width:44px;height:44px;background:#f4f0e6;border-radius:14px;padding:6px;border:1px solid #ece7dc}.thumb.small{width:34px;height:34px;padding:4px;border-radius:10px}
+.hero-note{font-size:13px}#notice{font-size:13px}.empty{padding:8px 2px 2px}
+.catalog-note{font-size:13px;line-height:1.45}
+@media (max-width:430px){#filters{grid-template-columns:repeat(3,minmax(0,1fr))}h1{font-size:34px}}
+.suggestions:empty{display:none}.suggestions{background:white;border-radius:16px;padding:6px;border:1px solid #d5ddd2}.suggestion{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:white;color:#233e35;border:0;border-bottom:1px solid #eee;border-radius:0;padding:8px}.suggestion:last-child{border:0}.suggestion small{display:block}.catalog-form{display:grid;gap:8px}.catalog-form input,.catalog-form select{width:100%}.catalog-entry{display:flex;align-items:center;gap:8px;margin:8px 0}.vector svg{width:100%;height:100%}details summary{cursor:pointer;font-weight:600} .version{font-size:11px;color:#65756b;letter-spacing:0}#categorySettings{background:white;border-radius:20px;padding:14px;margin:12px 0}#categorySettings summary{cursor:pointer;font-weight:600}#categoryForm{margin-top:12px}#categoryEntries .catalog-entry{margin-top:8px}.purchased{background:#eaece5;box-shadow:none}.purchased summary{padding:10px 0;color:#52675a;cursor:pointer}.purchased li .thumb{filter:grayscale(.85);opacity:.65}.purchased li .grow{text-decoration:none;color:#788377}.purchased li input{accent-color:#527f65}.purchased li .actions{opacity:.7}.purchased ul{margin-top:8px}
+[hidden]{display:none!important}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;background:#f6f3eb;padding:8px 0}.gear,.back{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#233e35;min-height:44px;min-width:44px}.gear svg,.back svg{width:24px;height:24px}.settings-head{display:flex;align-items:center;gap:12px}.settings-head h1{margin:8px 0;font-size:30px}.settings-panel section{padding:18px}.settings-panel h2{margin-top:0}.settings-panel button{margin:3px 0}.settings-panel #pushPrefs label{min-height:40px;border-bottom:1px solid #eef0eb}.settings-panel #pushPrefs input{width:22px;height:22px;accent-color:#527f65;flex-shrink:0}.settings-panel #account{overflow-wrap:anywhere}.settings-panel #categorySettings{margin:0;box-shadow:none;padding:0}.settings-panel .settings-hint{font-size:13px;color:#65756b}.settings-panel section summary{padding:6px 0}.settings-panel #cloudStatus{overflow-wrap:anywhere}.settings-panel #pushEnable,.settings-panel #pushDisable{width:100%}.settings-panel #checkUpdate{width:100%}
+
+:root{--ink:#233e35;--muted:#65756b;--paper:#faf9f5}body{background:var(--paper)}main{padding-bottom:calc(96px + env(safe-area-inset-bottom));padding-left:16px;padding-right:16px}.topbar{background:var(--paper)}h1{font-size:30px;margin:12px 0 6px}#notice{margin:4px 0 12px;color:var(--muted)}section{padding:12px 14px;border:1px solid #e8ebe3;box-shadow:none;border-radius:18px;margin:9px 0}#add{display:grid;grid-template-columns:minmax(0,1fr) 64px 65px 44px;gap:5px}#qty{width:100%}#add input,#add select,#add button{padding:9px 6px;min-height:44px}#add #name{padding-left:10px}#cat{padding:9px}#filters{display:flex;overflow-x:auto;gap:6px;margin:12px 0 4px;scrollbar-width:thin}.filter{flex:0 0 auto;min-height:40px;flex-direction:row;padding:5px 10px;font-size:12px;border-radius:24px}.filter .thumb{width:25px;height:25px;padding:3px}#filterPanel{padding:6px 0;margin:0 0 8px}#allFilters,#listSearch{width:100%;margin-top:5px}#listSearch{font-size:16px}li{padding:7px 0;gap:9px;min-height:55px}li .thumb{width:38px;height:38px}li button{min-width:40px;min-height:44px}li input{width:24px;height:24px;flex-shrink:0}li .grow small{display:block;font-size:12px;line-height:1.3;margin-top:3px}#content h2{margin:2px 0 5px;font-size:12px}#bottomNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);display:flex;justify-content:space-around;gap:6px;background:#fff;border-top:1px solid #dde4db;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:10}#bottomNav button{background:transparent;color:var(--ink);border:0;font-size:13px;min-height:44px;flex:1;padding:5px}#bottomNav button[aria-current=page]{background:#e5e9df}dialog{border:1px solid #d5ddd2;border-radius:22px;width:min(92vw,460px);max-height:85dvh;color:var(--ink);padding:20px;background:#fff}dialog::backdrop{background:#233e3577}#itemEdit label{display:grid;gap:5px;font-size:13px}textarea{font:inherit;border:1px solid #d5ddd2;border-radius:12px;padding:10px;resize:vertical;min-height:70px}#undoBar{display:flex;align-items:center;justify-content:space-between;background:#e5e9df;padding:8px;border-radius:12px;margin:8px 0}#shareMain{width:100%}@media(max-width:350px){#add{grid-template-columns:minmax(0,1fr) 52px 55px 40px}}@media(prefers-reduced-motion:no-preference){button{transition:background .12s ease}dialog[open]{animation:appear .15s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+
+/* v0.9.0 cool palette refresh */
+:root{
+  --ink:#2f275f;
+  --muted:#706d96;
+  --paper:#f7f7fd;
+  --card:#ffffff;
+  --line:#e3e6f6;
+  --primary:#5b56d8;
+  --primary-strong:#4b46bb;
+  --sky:#8fd1ff;
+  --sky-soft:#e9f6ff;
+  --violet-soft:#f1eeff;
+  --burgundy:#7b2748;
+  --burgundy-soft:#f8edf2;
+  --success-soft:#eef8ff;
+}
+body{background:linear-gradient(180deg,#f8f8fe 0%,#f1f6ff 100%);color:var(--ink)}
+.topbar{background:linear-gradient(180deg,#f8f8fe 0%,#f4f6ff 100%)}
+header,.settings-head h1,h1,h2,strong{color:var(--ink)}
+.muted,small,.version,#notice,.settings-panel .settings-hint{color:var(--muted)}
+section,#categorySettings,dialog,.suggestions,.gear,.back{background:var(--card);border-color:var(--line)}
+section{box-shadow:0 10px 30px rgba(62,68,147,.08)}
+button{background:linear-gradient(135deg,var(--primary) 0%,#6b63dd 100%);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(91,86,216,.18)}
+button.light,#bottomNav button[aria-current=page]{background:var(--violet-soft);color:var(--ink);border:1px solid #dfe2fb;box-shadow:none}
+button.light:hover,.gear:hover,.back:hover{background:#ebe7ff}
+input,select,textarea{background:#fff;color:var(--ink);border-color:#dce1f4}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(111,189,247,.45);border-color:var(--sky)}
+progress{accent-color:var(--primary)}
+li input,.settings-panel #pushPrefs input{accent-color:var(--primary)}
+.filter{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.filter[aria-pressed=true]{background:linear-gradient(135deg,var(--sky-soft) 0%,var(--violet-soft) 100%);border:1.5px solid var(--primary);color:var(--primary-strong)}
+.thumb{background:#f7f6ff;border-color:#ecebfb}
+.suggestion{color:var(--ink)}
+#bottomNav{border-top:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
+dialog::backdrop{background:rgba(47,39,95,.35)}
+#undoBar{background:linear-gradient(135deg,var(--burgundy-soft) 0%,#f7eef8 100%);color:var(--ink);border:1px solid #efdbe5}
+.purchased{background:linear-gradient(180deg,#f2f4fb 0%,#edf1fb 100%);border-color:#dde3f4}
+.purchased summary{color:#68688b}
+.purchased li input{accent-color:var(--burgundy)}
+.gear,.back{color:var(--primary-strong);box-shadow:0 6px 16px rgba(76,82,175,.08)}
+#filters::-webkit-scrollbar{height:6px}#filters::-webkit-scrollbar-thumb{background:#d6daf3;border-radius:99px}
+#shareMain,#pushEnable{background:linear-gradient(135deg,var(--primary) 0%,#7a62e6 100%)}
+#pushDisable{background:linear-gradient(135deg,var(--burgundy) 0%,#9b3a5d 100%)}
+#checkUpdate{background:linear-gradient(135deg,var(--sky) 0%,#66baf5 100%);color:#173556}
+#cloudStatus{background:linear-gradient(135deg,var(--sky-soft) 0%,#f2f6ff 100%);border:1px solid var(--line);padding:10px;border-radius:14px}
+
+
+/* v0.9.0 premium visual refinement */
+:root{
+  --ink:#2a2454;
+  --muted:#7a78a0;
+  --paper:#eef4ff;
+  --paper-2:#f8f5ff;
+  --card:rgba(255,255,255,.72);
+  --card-strong:rgba(255,255,255,.86);
+  --line:rgba(199,210,245,.72);
+  --primary:#5961da;
+  --primary-strong:#4950c1;
+  --sky:#73c7ff;
+  --sky-soft:rgba(203,240,255,.7);
+  --violet-soft:rgba(235,227,255,.78);
+  --burgundy:#7d3054;
+  --burgundy-soft:rgba(249,231,240,.82);
+  --glow:0 18px 45px rgba(84,91,198,.12);
+}
+html{background:radial-gradient(circle at top left, rgba(146,210,255,.45) 0, transparent 28%),radial-gradient(circle at top right, rgba(190,165,255,.35) 0, transparent 26%),linear-gradient(180deg,#f7fbff 0%,#f1f5ff 45%,#f7f4ff 100%)}
+body{background:transparent;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 10%,rgba(137,215,255,.28),transparent 22%),radial-gradient(circle at 88% 16%,rgba(194,163,255,.22),transparent 22%),radial-gradient(circle at 50% 80%,rgba(125,48,84,.08),transparent 24%)}
+main{position:relative}
+.topbar{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:linear-gradient(180deg,rgba(248,250,255,.82) 0%,rgba(244,246,255,.58) 100%);border:1px solid rgba(255,255,255,.45);border-radius:22px;padding:10px 14px;margin-bottom:8px;box-shadow:var(--glow)}
+header{font-weight:900;letter-spacing:2.4px}
+.version{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(89,97,218,.10);color:var(--primary-strong);margin-left:4px}
+h1{font-size:31px;letter-spacing:-1.3px}
+section,#categorySettings,dialog,.suggestions,.gear,.back{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
+section{box-shadow:var(--glow);border-radius:22px}
+#shoppingScreen>section:first-of-type{background:linear-gradient(135deg,rgba(255,255,255,.78) 0%,rgba(240,246,255,.88) 100%)}
+button{border-radius:16px;font-weight:700;letter-spacing:.1px;background:linear-gradient(135deg,var(--primary) 0%,#7368eb 100%);box-shadow:0 10px 22px rgba(89,97,218,.22)}
+button:hover{filter:brightness(1.02)}
+button.light{background:linear-gradient(135deg,rgba(243,241,255,.98) 0%,rgba(234,245,255,.92) 100%);color:var(--ink);border:1px solid rgba(212,221,251,.95)}
+button.light:hover{background:linear-gradient(135deg,rgba(235,232,255,.98) 0%,rgba(225,240,255,.94) 100%)}
+.gear,.back{background:rgba(255,255,255,.82);min-width:46px;min-height:46px;border-radius:16px}
+input,select,textarea{border-radius:16px;background:rgba(255,255,255,.9);border:1px solid rgba(214,220,244,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+input::placeholder,textarea::placeholder{color:#9793b5}
+progress{height:12px;border-radius:999px;overflow:hidden}
+#add{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));padding:0;border:0}
+#filters{padding-bottom:4px}
+.filter{background:rgba(255,255,255,.72);border:1px solid rgba(217,224,248,.95);box-shadow:0 6px 16px rgba(92,101,197,.08)}
+.filter[aria-pressed=true]{background:linear-gradient(135deg,rgba(214,244,255,.95) 0%,rgba(240,233,255,.95) 100%);box-shadow:0 8px 18px rgba(93,106,213,.12)}
+.thumb{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(242,243,255,.95));border-color:rgba(233,232,249,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+li{padding:9px 0;border-bottom:1px solid rgba(226,231,245,.9)}
+li .grow{font-weight:600}
+li .grow small{color:var(--muted);font-weight:500}
+li.done .grow{opacity:.55}
+.actions button{box-shadow:none}
+#undoBar{background:linear-gradient(135deg,rgba(249,231,240,.96),rgba(244,239,255,.98));border-radius:16px;border:1px solid rgba(239,218,226,.95)}
+#bottomNav{background:rgba(255,255,255,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(231,234,247,.95);border-radius:24px 24px 0 0;box-shadow:0 -12px 30px rgba(77,87,200,.08)}
+#bottomNav button{border-radius:14px;font-weight:700}
+#bottomNav button[aria-current=page]{background:linear-gradient(135deg,rgba(238,232,255,.96),rgba(224,242,255,.96));color:var(--primary-strong)}
+details summary{list-style:none}
+details summary::-webkit-details-marker{display:none}
+.purchased{background:linear-gradient(180deg,rgba(243,246,255,.82) 0%,rgba(239,241,250,.9) 100%)}
+dialog{box-shadow:0 28px 60px rgba(53,57,120,.22);background:rgba(255,255,255,.9)}
+dialog::backdrop{background:rgba(26,24,54,.28);backdrop-filter:blur(4px)}
+.settings-panel section{background:var(--card-strong)}
+#cloudStatus{background:linear-gradient(135deg,rgba(226,245,255,.95) 0%,rgba(243,245,255,.95) 100%);border-radius:16px}
+#checkUpdate{background:linear-gradient(135deg,#81d3ff 0%,#6eb7ff 100%);color:#18335a}
+#pushDisable{background:linear-gradient(135deg,var(--burgundy) 0%,#9e446a 100%)}
+#filterPanel{background:transparent;border:0;box-shadow:none;padding-top:2px}
+@media (prefers-reduced-motion:no-preference){section,button,.filter,.gear,.back{transition:transform .14s ease, box-shadow .18s ease, background .18s ease}button:active,.gear:active,.back:active{transform:scale(.985)}.filter:active{transform:scale(.98)}}
+
+
+/* 0.9.0: responsive typography and appearance */
+#filters{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;overscroll-behavior-x:contain;padding:5px 2px 9px;gap:8px}#filters::-webkit-scrollbar{display:none}.filter{flex:0 0 auto;width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;min-height:44px;padding:7px 12px}.filter .label{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:none}.filter .thumb{flex:none}#content li{display:grid;grid-template-columns:24px 36px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0}#content li .grow{min-width:0;word-break:normal;overflow-wrap:anywhere;line-height:1.35;font-size:15px}#content li>small{white-space:nowrap;font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis}#content li .actions{grid-column:3/5;justify-content:flex-end;gap:6px;margin-top:-5px}#content li .actions button{background:transparent;border:0;color:var(--muted);min-height:36px;min-width:44px;padding:4px 10px;font-size:18px}#content li .actions button:last-child{color:var(--burgundy)}#content li .thumb{width:36px;height:36px}#content h2{line-height:1.4;overflow-wrap:normal;word-break:normal}#bottomNav button{white-space:nowrap;font-size:12px;box-shadow:none}details summary::after{content:'⌄';float:right;margin-left:8px}details[open]>summary::after{content:'⌃'}
+html[data-theme=dark]{color-scheme:dark;--ink:#eeedff;--muted:#b6b7d4;--card:rgba(34,37,66,.94);--card-strong:#262a49;--line:#45496c;--primary:#7169dc;--primary-strong:#d0ccff;--burgundy:#e6a3bd;--glow:0 8px 24px #10122544;background:linear-gradient(155deg,#171a34,#27203e)}html[data-theme=dark] body::before{opacity:.35}html[data-theme=dark] .topbar,html[data-theme=dark] #bottomNav{background:#242741ed;border-color:var(--line)}html[data-theme=dark] section,html[data-theme=dark] dialog,html[data-theme=dark] #categorySettings,html[data-theme=dark] .suggestions,html[data-theme=dark] .gear,html[data-theme=dark] .back{background:var(--card);border-color:var(--line)}html[data-theme=dark] #shoppingScreen>section:first-of-type,html[data-theme=dark] .purchased,html[data-theme=dark] #cloudStatus,html[data-theme=dark] #undoBar{background:#2b3050;border-color:var(--line);color:var(--ink)}html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea,html[data-theme=dark] .filter,html[data-theme=dark] .suggestion{background:#292d4b;color:var(--ink);border-color:var(--line);box-shadow:none}html[data-theme=dark] button.light,html[data-theme=dark] .filter[aria-pressed=true],html[data-theme=dark] #bottomNav button[aria-current=page]{background:#414574;color:#eeedff;border-color:#646899}html[data-theme=dark] #bottomNav button{color:var(--ink)}html[data-theme=dark] li,html[data-theme=dark] .settings-panel #pushPrefs label{border-color:var(--line)}html[data-theme=dark] .purchased summary,html[data-theme=dark] .purchased li .grow{color:var(--muted)}html[data-theme=dark] #pushDisable{background:#79304f;color:white}html[data-theme=dark] .version{color:#d0ccff}html[data-theme=dark] #filterPanel{background:transparent}html[data-theme=dark] #content li .actions button{background:transparent}html[data-theme=dark] input::placeholder,html[data-theme=dark] textarea::placeholder{color:#b6b7d4}
+
+#authBox .row{display:grid;grid-template-columns:1fr;gap:8px}#authBox button{width:100%;min-height:48px}#signup{background:#7d3054;color:#fff;border:1px solid transparent;box-shadow:none}#signup:disabled,#login:disabled{opacity:.55}#signupDialog{text-align:center}#signupDialog h2{display:block;font-size:23px;text-transform:none;letter-spacing:-.4px}#signupDialog p{line-height:1.55;overflow-wrap:anywhere}#signupOk{width:100%}.mail-icon{display:grid;place-items:center;margin:auto;width:64px;height:64px;border-radius:22px;background:#ece9ff;color:#5149b5;font-size:32px}#authHint{display:block;line-height:1.4}#retryAuth{width:100%}
+
+/* 0.9.0: compact continuous shopping list */
+#shoppingScreen h1{font-size:28px;margin:12px 0 3px}#shoppingScreen #notice{margin:3px 0 8px}#shoppingScreen>.row{margin:7px 0}#shoppingScreen>section:first-of-type{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;box-shadow:none;margin:8px 0}#shoppingScreen #count{font-size:13px;white-space:nowrap}#shoppingScreen #progress{flex:1;min-width:40px;height:7px}#add{margin:8px 0 5px}#cat{font-size:14px;padding:7px 10px;min-height:38px}.list-tools{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:7px;margin:8px 0}.list-tools input,.list-tools select{width:100%;margin:0!important;min-height:44px;padding:8px 10px;font-size:14px!important}.list-tools input{font-size:16px!important}#content .flat-list{padding:0 10px;margin:8px 0;border-radius:16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}#content .flat-list li{display:grid;grid-template-columns:24px 29px minmax(0,1fr) minmax(0,auto) 76px;gap:5px;min-height:49px;padding:3px 0;align-items:center}#content .flat-list li .category-mark{width:29px;height:29px;padding:2px;border:0;background:transparent;box-shadow:none}#content .flat-list li .grow{font-size:15px;line-height:1.3;font-weight:600;overflow-wrap:break-word;word-break:normal}#content .flat-list li>small{font-size:12px;max-width:76px;white-space:normal;overflow-wrap:break-word;overflow:visible;text-overflow:clip;text-align:right}#content .flat-list li .actions{grid-column:auto;display:flex;gap:0;margin:0;justify-content:flex-end}#content .flat-list li .actions button{min-width:38px;min-height:44px;width:38px;padding:0;font-size:18px;box-shadow:none}#content .flat-list.purchased{padding:0 10px}#content .flat-list.purchased summary{padding:12px 0;font-size:14px}#content .flat-list.purchased ul{margin:0}#shareMain{font-size:14px;box-shadow:none}html[data-theme=dark] #content .flat-list .category-mark{background:#e8e7f7;border-radius:8px}html[data-theme=dark] .list-tools select{color:var(--ink)}@media(max-width:370px){#content .flat-list{padding:0 6px}#content .flat-list li{grid-template-columns:22px 26px minmax(0,1fr) minmax(0,auto) 64px;gap:4px}#content .flat-list li .actions button{min-width:32px;width:32px}#content .flat-list li .category-mark{width:26px;height:26px}#content .flat-list li>small{max-width:49px}}
+
+/* Simplified shopping screen */
+html{min-height:100%;background-attachment:fixed}body{min-height:100dvh}.topbar{padding:7px 12px;box-shadow:none}#shoppingScreen .list-tools{display:block;margin:6px 0}#shoppingScreen .list-tools input{min-height:40px}#add #qty::placeholder{font-size:12px}#content .flat-list{display:block!important;padding:0 12px!important;margin:12px 0;box-shadow:none}#content .flat-list li{grid-template-columns:30px minmax(0,1fr) auto 30px 38px;gap:7px;min-height:52px;padding:4px 0}#content .flat-list li .grow{cursor:pointer;font-size:16px;word-break:normal;overflow-wrap:anywhere}#content .flat-list li>small{white-space:nowrap;max-width:none;font-size:12px}#content .flat-list li .category-mark{width:30px;height:30px}#content .flat-list li .actions button:first-child{display:none}#content .flat-list li .actions button{width:38px;min-width:38px;color:var(--burgundy)}#content .flat-list li input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1.5px solid var(--muted);border-radius:50%;padding:0;margin:0;display:grid;place-content:center;background:transparent;box-shadow:none;cursor:pointer}#content .flat-list li input[type=checkbox]:checked{background:var(--primary);border-color:var(--primary)}#content .flat-list li input[type=checkbox]:checked::after{content:'';width:10px;height:5px;border-left:2px solid white;border-bottom:2px solid white;transform:rotate(-45deg) translateY(-1px)}#content .flat-list.purchased{background:var(--card);border-color:var(--line)}#content .flat-list.purchased h2{padding:12px 0 2px;color:var(--muted);font-size:14px;text-transform:none;letter-spacing:0}#content .flat-list.purchased li .grow{color:var(--muted);text-decoration:line-through;opacity:.85}#content .flat-list.purchased li .category-mark{opacity:.55;filter:grayscale(.45)}#shareMain{color:white}html[data-theme=dark] #content .flat-list.purchased{background:var(--card)}@media(max-width:370px){#content .flat-list li{grid-template-columns:26px minmax(0,1fr) auto 26px 30px;gap:4px}#content .flat-list li .actions button{width:30px;min-width:30px}#content .flat-list li>small{font-size:11px;white-space:normal;max-width:52px}#content .flat-list li .category-mark{width:26px;height:26px}}
+
+#content .flat-list li .actions button.delete-item:first-child{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:transparent;border:0;color:var(--burgundy);opacity:1;box-shadow:none;padding:0}
+#content .flat-list li .actions .delete-item svg{width:20px;height:20px;pointer-events:none}
+#content .flat-list.purchased li .actions{opacity:1}
+#content .flat-list li .delete-item:disabled{opacity:.4}
+
+#content .flat-list:not(.purchased) li{grid-template-columns:30px minmax(0,1fr) auto 30px}#editDelete{color:var(--burgundy)}@media(max-width:370px){#content .flat-list:not(.purchased) li{grid-template-columns:26px minmax(0,1fr) auto 26px}}
+
+#toggleSearch{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:none}#toggleSearch svg{flex-shrink:0}#listSearch:not([hidden]){margin-top:6px!important}
+
+/* Profiles and pull-to-refresh */
+#profileForm{display:grid;gap:7px;margin:12px 0 16px}#profileForm label{font-size:14px;font-weight:650}#profileName{width:100%;font-size:16px}#profileForm button{justify-self:start;margin:0}#profileStatus{font-size:13px;color:var(--muted);min-height:1em;margin:0}#familyMembers{display:grid;gap:0;margin:6px 0 16px}#familyMembers .family-member{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}#familyMembers .family-member:last-child{border:0}.member-avatar{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:50%;background:#e5e6ff;color:#4945ad;font-weight:750}.family-member:nth-child(even) .member-avatar{background:#f2dce7;color:#7d3054}.member-info{min-width:0;flex:1;overflow-wrap:anywhere}.member-info strong{display:block;font-size:15px}.member-info small{display:block;font-size:12px;margin-top:3px}html[data-theme=dark] .member-avatar{background:#414574;color:#eeedff}html[data-theme=dark] .family-member:nth-child(even) .member-avatar{background:#54314b;color:#f8d7e5}
+#pullIndicator{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:35;max-width:90vw;background:var(--card-strong);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:10px 16px;box-shadow:0 4px 18px #25205026;font-size:14px;display:flex;gap:8px;align-items:center;pointer-events:none;text-align:center}#pullIndicator .refresh-symbol{font-size:21px;line-height:1;color:var(--primary-strong)}#pullIndicator[data-state=loading] .refresh-symbol{animation:he-spin 1s linear infinite}@keyframes he-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#pullIndicator[data-state=loading] .refresh-symbol{animation:none}}#refreshFallback{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;font-size:13px;box-shadow:none}.list-tools{display:flex!important;gap:6px;flex-wrap:wrap}.list-tools #listSearch{flex-basis:100%}#profilePrompt{width:100%;margin:6px 0;font-size:14px}html{overscroll-behavior-y:contain}
+
+/* Profile summary and two-tab navigation */
+#profileSummary{display:flex;align-items:center;gap:12px;padding:12px 0;margin:6px 0;border-bottom:1px solid var(--line)}
+.profile-summary-text{flex:1;min-width:0}.profile-summary-text small{display:block;margin-bottom:4px}.profile-summary-text strong{display:block;overflow-wrap:anywhere;font-size:17px}
+#editProfile{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;min-height:44px;padding:8px 12px;flex-shrink:0;box-shadow:none}
+#profileForm #cancelProfile{justify-self:start;box-shadow:none}#profileStatus:empty{display:none}#profileStatus{margin:5px 0 10px}
+#bottomNav button{flex:1;min-width:0}
+
+#offlineBanner{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card-strong);color:var(--ink);font-size:13px;margin:6px 0 10px}#offlineBanner[hidden]{display:none!important}#offlineBanner[data-offline=true]{border-color:#ad7944}html[data-theme=dark] #offlineBanner[data-offline=true]{border-color:#d6ad7d}
+/* Quick category picker: same existing vector icons, no visible category labels. */
+#content .flat-list li button.category-trigger{display:grid;place-items:center;position:relative;min-width:0;min-height:0;width:30px;height:30px;padding:2px;border:0;border-radius:8px;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation;overflow:visible}
+#content .flat-list li button.category-trigger::after{content:'';position:absolute;inset:-6px}
+#content .flat-list li button.category-trigger:focus-visible,#categoryChoices button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#content .flat-list li button.category-trigger .vector{display:block;width:100%;height:100%;padding:0;background:transparent;border:0;box-shadow:none;filter:none;opacity:1}
+html[data-theme=dark] #content .flat-list li button.category-trigger{background:#e8e7f7}
+#content .flat-list.purchased li button.category-trigger{opacity:.55}
+#categoryDialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-width:100%;max-height:min(75vh,620px);max-height:min(75dvh,620px);box-sizing:border-box;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#f8f8ff;color:var(--ink);overflow:auto;overscroll-behavior:contain;backdrop-filter:none;-webkit-backdrop-filter:none}html[data-theme=dark] #categoryDialog{background:#262a49}
+#categoryDialog::backdrop{background:rgba(20,19,45,.48);backdrop-filter:none}
+#categoryDialog .category-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#categoryDialog .category-head div{flex:1;min-width:0}#categoryDialog h2{margin:0 0 3px;font-size:18px;text-transform:none;letter-spacing:0}#categoryProduct{margin:0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+#categoryClose{display:grid;place-items:center;min-width:44px;width:44px;height:44px;padding:0;box-shadow:none;font-size:24px;line-height:1}
+#categoryChoices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#categoryChoices button{position:relative;display:grid;place-items:center;width:100%;min-width:0;min-height:48px;aspect-ratio:1;padding:5px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:none;touch-action:manipulation}
+#categoryChoices button .vector{width:100%;height:100%;max-width:48px;max-height:48px;padding:0;border:0;background:transparent;box-shadow:none}
+#categoryChoices button[aria-pressed=true]{border:2px solid var(--primary);background:#e5e6ff}#categoryChoices button[aria-pressed=true]::after{content:'✓';position:absolute;right:2px;top:2px;border-radius:50%;background:var(--primary);color:white;width:16px;height:16px;display:grid;place-items:center;font-size:11px}
+html[data-theme=dark] #categoryChoices button{background:#e8e7f7}html[data-theme=dark] #categoryChoices button[aria-pressed=true]{background:#d0ccff}
+@media(max-width:370px){#content .flat-list li button.category-trigger{width:26px;height:26px}#categoryChoices{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<div class="topbar"><header>ХВАТАЙ ЕДУ <small style="font-size:11px;color:#7565dc">RU TEST</small></header><button type="button" class="gear" id="openSettings" aria-label="Настройки" aria-controls="settingsScreen" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.7 2.4 2 .9 2.3-1.1 2 3.5-1.9 1.7v2.3l1.9 1.7-2 3.5-2.3-1.1-2 .9L14 21h-4l-.7-2.4-2-.9L5 18.8l-2-3.5 1.9-1.7v-2.3L3 9.6l2-3.5 2.3 1.1 2-.9Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div id="shoppingScreen">
+<div id="pullIndicator" hidden role="status" aria-live="polite"><span class="refresh-symbol" aria-hidden="true">↻</span><span id="pullText"></span></div><h1>Мои покупки</h1>
+
+<p id="offlineBanner" role="status" hidden></p><p id="notice" role="status">Личная версия · данные на этом устройстве</p><button id="profilePrompt" type="button" class="light" hidden>Укажите своё имя для семьи</button>
+<div class="row">
+  <select id="lists" aria-label="Список"></select>
+  <button id="newList" class="light" aria-label="Создать список">+ Список</button>
+</div>
+
+<form id="add" autocomplete="off">
+  <input id="name" name="shopping_product" autocomplete="off" required maxlength="100" placeholder="Что купить?" aria-label="Название">
+  <input id="qty" name="shopping_quantity" autocomplete="off" maxlength="30" placeholder="Кол-во" aria-label="Количество">
+  <select id="unit" aria-label="Единица измерения"><option value="">Ед.</option><option>шт.</option><option>г</option><option>кг</option><option>мл</option><option>л</option><option>уп.</option><option>бут.</option><option>пач.</option></select><button aria-label="Добавить товар">+</button>
+</form>
+<div id="suggestions" class="suggestions" aria-label="Подсказки продуктов"></div>
+<select id="cat" hidden aria-label="Категория">
+  <option value="auto">Автоматическая категория</option>
+  <option>Прочее</option>
+  <option>Овощи и фрукты</option>
+  <option>Молочные продукты</option>
+  <option>Мясо и рыба</option>
+  <option>Бакалея</option>
+  <option>Хлеб и выпечка</option>
+  <option>Напитки</option>
+  <option>Для дома</option>
+</select>
+<div id="filters" hidden aria-label="Фильтр по категориям"></div><div class="list-tools"><button id="toggleSearch" class="light" type="button" aria-expanded="false" aria-controls="listSearch"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Поиск покупок</span></button><button id="refreshFallback" class="light" type="button" aria-label="Обновить список">↻ Обновить</button><input id="listSearch" name="shopping_query" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Поиск покупок" aria-label="Поиск в списке" hidden disabled><select id="allFilters" hidden aria-label="Фильтр по категориям"></select></div><div id="undoBar" hidden role="status"><span>Товар удалён</span><button id="undoDelete" class="light">Отменить</button></div>
+<div id="content"></div>
+<button id="clear" hidden type="button">Удалить купленное</button>
+<button id="shareMain" type="button" class="light">Отправить список текстом</button></div>
+<div id="settingsScreen" class="settings-panel" hidden><div class="settings-head"><button id="closeSettings" type="button" class="back" aria-label="Назад к покупкам">←</button><h1 tabindex="-1" id="settingsTitle">Настройки</h1></div><p class="settings-hint">Аккаунт, семья и параметры приложения</p>
+<section>
+  <h2>Личный кабинет и семейный доступ</h2>
+  <div id="testAccess"><p class="settings-hint">Закрытый российский тест. Не используйте настоящую почту или рабочие пароли.</p><label for="testCode">Код доступа к тесту</label><input id="testCode" type="password" autocomplete="off" placeholder="Введите полученный код" style="width:100%"><button id="testCodeSave" type="button">Подключить</button><p id="testAccessStatus" role="status"></p></div><p id="cloudStatus" role="status">Проверяем подключение…</p>
+  <div id="authBox" hidden><input id="email" type="email" placeholder="Имя@example.test" autocomplete="email" style="width:100%;margin-bottom:8px"><input id="password" type="password" placeholder="Пароль (от 8 символов)" autocomplete="current-password" style="width:100%"><div class="row"><button id="login" type="button">Войти</button><button id="signup" type="button">Зарегистрироваться</button></div><small id="authHint">Используйте вымышленный адрес на .test и новый тестовый пароль. Почта пока не отправляется.</small></div><button id="retryAuth" class="light" hidden type="button">Повторить подключение</button>
+  <div id="accountBox" hidden><p id="account"></p><div id="profileSummary" hidden><div class="profile-summary-text"><small>Ваше имя</small><strong id="savedProfileName"></strong></div><button id="editProfile" type="button" class="light" aria-label="Изменить имя"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L20 8l-4-4L5 15z"/></svg> Изменить</button></div><form id="profileForm" autocomplete="off" hidden><label for="profileName">Ваше имя в семье</label><input id="profileName" name="family_display_name" autocomplete="off" required maxlength="40" placeholder="Как вас зовут?"><button type="submit" id="saveProfile">Сохранить имя</button><button id="cancelProfile" type="button" class="light" hidden>Отмена</button></form><p id="profileStatus" role="status"></p><div id="familyCheck" hidden class="muted">Проверяем семейный доступ. Повторите подключение, если сервер недоступен.</div><div id="noFamily"><button id="createFamily">Создать семью из моих списков</button><p><input id="inviteCode" placeholder="Код приглашения" style="width:100%"></p><button id="joinFamily" class="light">Присоединиться</button></div><div id="familyBox" hidden><p id="memberCount"></p><div id="familyMembers" aria-label="Участники семьи"></div><button id="inviteFamily">Поделиться приглашением</button><button id="rotateInvite" class="light">Новая ссылка</button><button id="leaveFamily" class="light">Выйти из семьи</button><p><button id="retrySave" hidden>Повторить сохранение</button><button id="copyDraft" hidden class="light">Скопировать несохранённые данные</button><button id="discardDraft" hidden class="light">Загрузить общую версию</button></p></div><button id="logout" class="light">Выйти из аккаунта</button></div>
+  <button id="share" class="light" hidden>Отправить список текстом</button>
+</section>
+<section><h2>Уведомления</h2><p class="settings-hint">В этом тесте пока недоступны. Подключим на следующем этапе.</p></section><section><h2>Категории</h2><details id="categorySettings"><summary>Мои категории · добавить / изменить</summary><form id="categoryForm" class="catalog-form"><input id="categoryName" required maxlength="40" placeholder="Название категории"><select id="categoryIcon" aria-label="Иконка категории"></select><div id="categoryPreview"></div><button>Сохранить категорию</button><button type="button" class="light" id="categoryCancel">Отмена</button></form><div id="categoryEntries"></div></details></section><section>
+  <h2><span id="libIcon"></span>Встроенная библиотека</h2>
+  <p class="catalog-note">Добавляйте свои продукты, выбирайте категорию и готовую векторную миниатюру. Они будут появляться в подсказках.</p><details><summary>Мой каталог</summary><form id="catalogForm" class="catalog-form"><input id="customName" required maxlength="100" placeholder="Название продукта"><select id="customCat" aria-label="Категория продукта"></select><select id="customIcon" aria-label="Миниатюра продукта"></select><div id="iconPreview"></div><button>Сохранить продукт</button></form><div id="customEntries"></div></details>
+</section>
+<section><h2>Оформление</h2><label for="appearance">Цветовая тема</label><select id="appearance" style="width:100%;margin-top:8px"><option value="system">Как на телефоне</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></section><section><h2>Обновления</h2><p>Установлена версия 1.0.0-ru-test.1</p><button id="checkUpdate" class="light">Проверить обновления</button><p id="updateStatus" role="status"></p></section></div><nav id="bottomNav" aria-label="Навигация"><button id="navShopping" type="button">▤ Покупки</button><button id="navSettings" type="button">⚙ Настройки</button></nav><dialog id="itemDialog"><form id="itemEdit" class="catalog-form"><h2>Карточка товара</h2><label>Название<input id="editName" required maxlength="100"></label><label>Количество<input id="editQty" maxlength="30"></label><label>Единица<select id="editUnit"><option value="">Ед.</option><option>шт.</option><option>г</option><option>кг</option><option>мл</option><option>л</option><option>уп.</option><option>бут.</option><option>пач.</option></select></label><label>Категория<select id="editCat"></select></label><label>Заметка<textarea id="editNote" maxlength="300" placeholder="Марка, пожелания, замена"></textarea></label><button>Сохранить</button><button type="button" class="light" id="editDelete">Удалить из списка</button><button type="button" class="light" id="editCancel">Отмена</button></form></dialog><dialog id="categoryDialog" aria-labelledby="categoryTitle"><div class="category-head"><div><h2 id="categoryTitle">Выбрать категорию</h2><p id="categoryProduct"></p></div><button id="categoryClose" type="button" class="light" aria-label="Закрыть выбор категории" autofocus>×</button></div><div id="categoryChoices" aria-label="Категории товаров"></div></dialog><dialog id="signupDialog" aria-labelledby="signupTitle"><div class="mail-icon" aria-hidden="true">✉</div><h2 id="signupTitle">Проверьте почту!</h2><p>Если для этого адреса требуется подтверждение, на <strong id="signupEmail"></strong> придёт письмо со ссылкой. Перейдите по ней и откройте приложение снова.</p><p class="muted">Не нашли письмо? Проверьте папку «Спам». Если аккаунт уже существует, попробуйте войти.</p><button id="signupOk" type="button">Понятно</button></dialog></main>
+<script>
+if(location.origin !== 'https://dashatemn.github.io' || !['/hvatay-edu-ru-test/','/hvatay-edu-ru-test/index.html'].includes(location.pathname)) {
+ document.body.textContent='Откройте приложение только по адресу https://dashatemn.github.io/hvatay-edu-ru-test/';
+} else {
+const appearanceSelect=document.getElementById('appearance');
+const appearanceMedia=matchMedia('(prefers-color-scheme: dark)');
+let appearanceChoice='system';try{appearanceChoice=localStorage.getItem('he-ru-appearance-v1')||'system'}catch{};
+if(!['system','light','dark'].includes(appearanceChoice))appearanceChoice='system';
+function applyAppearance(){const dark=appearanceChoice==='dark'||(appearanceChoice==='system'&&appearanceMedia.matches);document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('meta[name="theme-color"]').content=dark?'#171a34':'#4d57c8';appearanceSelect.value=appearanceChoice;}
+appearanceSelect.addEventListener('change',()=>{appearanceChoice=appearanceSelect.value;try{localStorage.setItem('he-ru-appearance-v1',appearanceChoice)}catch{}applyAppearance()});appearanceMedia.addEventListener?.('change',applyAppearance);applyAppearance();
+const CATEGORY_ORDER = ['Все','Овощи и фрукты','Молочные продукты','Мясо и рыба','Бакалея','Хлеб и выпечка','Напитки','Для дома',"Готовые блюда","Для детей","Для здоровья","Дом и сад","Домашние животные","Замороженные продукты","Канцелярские товары","Сладости и закуски","Консервы","Личный уход","Мясо","Рыба и морепродукты","Одежда","Продукты для выпечки","Растительные продукты","Специи, соусы и масла","Алкоголь","Сухие продукты","Уборка и стирка","Чай и кофе","Электроника","Косметика","Сыры и деликатесы","Орехи и сухофрукты","Праздники и подарки","Инструменты","Для мангала","Для строительства",'Прочее','Уже в корзине'];
+const PRODUCT_CATEGORIES = {1:'Овощи и фрукты',2:'Молочные продукты',3:'Мясо и рыба',4:'Бакалея',5:'Хлеб и выпечка',6:'Напитки',7:'Для дома'};
+const PRODUCT_LIBRARY = [
+  {rx:'авокад', key:'avocado', cat:1},{rx:'помидор|томат', key:'tomato', cat:1},{rx:'банан', key:'banana', cat:1},
+  {rx:'яблок', key:'apple', cat:1},{rx:'огур', key:'cucumber', cat:1},{rx:'морков', key:'carrot', cat:1},
+  {rx:'карто', key:'potato', cat:1},{rx:'лук', key:'onion', cat:1},{rx:'чеснок', key:'garlic', cat:1},
+  {rx:'лимон', key:'lemon', cat:1},{rx:'апельсин', key:'orange', cat:1},{rx:'клубник', key:'strawberry', cat:1},
+  {rx:'виноград', key:'grapes', cat:1},{rx:'салат|капуст|айсберг', key:'lettuce', cat:1},{rx:'гриб', key:'mushroom', cat:1},
+  {rx:'молок|кефир', key:'milk', cat:2},{rx:'сыр', key:'cheese', cat:2},{rx:'яйц', key:'eggs', cat:2},
+  {rx:'йогурт|сметан|творог|сливк', key:'yogurt', cat:2},{rx:'масло слив', key:'butter', cat:2},
+  {rx:'куриц|курин|индей', key:'chicken', cat:3},{rx:'говядин|свинин|фарш|стейк|мясо', key:'meat', cat:3},
+  {rx:'рыб|лосос|семг|сёмг|форел|тунец', key:'fish', cat:3},{rx:'кревет', key:'shrimp', cat:3},
+  {rx:'макарон|спагет|паста', key:'pasta', cat:4},{rx:'рис', key:'rice', cat:4},{rx:'греч|овся|круп', key:'grain', cat:4},
+  {rx:'мук', key:'flour', cat:4},{rx:'сахар', key:'sugar', cat:4},{rx:'соль', key:'salt', cat:4},{rx:'масло', key:'oil', cat:4},
+  {rx:'шоколад', key:'chocolate', cat:4},{rx:'печень', key:'cookies', cat:4},
+  {rx:'хлеб|батон', key:'bread', cat:5},{rx:'круассан', key:'croissant', cat:5},{rx:'булк|багет', key:'baguette', cat:5},
+  {rx:'сок', key:'juice', cat:6},{rx:'вод[аыу]|минерал', key:'water', cat:6},{rx:'кофе|чай', key:'coffee', cat:6},
+  {rx:'мыло', key:'soap', cat:7},{rx:'шампун|гель', key:'shampoo', cat:7},{rx:'бумаг|салфет', key:'paper', cat:7},
+  {rx:'губк', key:'sponge', cat:7},{rx:'порошок|средство|чистя', key:'detergent', cat:7}
+];
+
+function svgWrap(inner, viewBox='0 0 64 64'){
+  return `<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" fill="none">${inner}</svg>`;
+}
+
+const ICONS = {
+  category: {
+    'Все': svgWrap(`<rect x="12" y="20" width="40" height="26" rx="8" fill="#F7E8C9" stroke="#233E35" stroke-width="2.2"/><path d="M22 20c2-7 5-10 10-10s8 3 10 10" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M24 31h16" stroke="#527F65" stroke-width="2.6" stroke-linecap="round"/><circle cx="42" cy="31" r="3.4" fill="#D96B5D"/>`),
+    'Овощи и фрукты': svgWrap(`<circle cx="24" cy="34" r="12" fill="#F4C95D"/><path d="M38 22c8 0 14 6 14 14 0 7-6 12-13 12-8 0-13-5-13-12 0-6 4-12 12-14Z" fill="#7CC576"/><path d="M32 21c4-6 10-8 16-6-1 5-5 9-11 10" fill="#5AA35A"/><path d="M31 17c0 8-1 12-5 15" stroke="#233E35" stroke-width="2" stroke-linecap="round"/>`),
+    'Молочные продукты': svgWrap(`<path d="M24 12h16v10l4 6v20a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V18l4-6V12Z" fill="#F5FBFF" stroke="#233E35" stroke-width="2.2"/><path d="M24 22h20" stroke="#8BC5E8" stroke-width="3"/><path d="M30 31c5 2 7 5 7 9" stroke="#8BC5E8" stroke-width="2.8" stroke-linecap="round"/>`),
+    'Мясо и рыба': svgWrap(`<path d="M13 34c8-12 21-17 31-11 6 3 8 11 7 17-9 4-19 5-31 0-4-2-7-4-7-6Z" fill="#78C7C9" stroke="#233E35" stroke-width="2.2"/><circle cx="39" cy="31" r="2" fill="#233E35"/><path d="M44 40l9 6V22l-9 6" fill="#A8E0E2" stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"/>`),
+    'Бакалея': svgWrap(`<path d="M18 20h28l-3 29H21l-3-29Z" fill="#E8D5B5" stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"/><path d="M25 20c0-6 3-10 7-10 5 0 8 4 8 10" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M28 31c2-4 5-6 8-6 4 0 6 2 8 6" stroke="#C48A4A" stroke-width="2.4" stroke-linecap="round"/><path d="M24 38c2-3 5-5 8-5 4 0 7 2 9 5" stroke="#C48A4A" stroke-width="2.4" stroke-linecap="round"/>`),
+    'Хлеб и выпечка': svgWrap(`<path d="M17 36c0-9 6-16 15-16 4 0 7 1 10 4 9 1 13 6 13 13 0 7-5 11-12 11H27c-6 0-10-5-10-12Z" fill="#E8B36A" stroke="#233E35" stroke-width="2.2"/><path d="M25 32c0-4 3-7 7-7M34 28c0-3 3-5 6-5" stroke="#FFF5D7" stroke-width="2.2" stroke-linecap="round"/>`),
+    'Напитки': svgWrap(`<rect x="21" y="13" width="22" height="38" rx="10" fill="#D8F0FA" stroke="#233E35" stroke-width="2.2"/><path d="M27 13V9h10v4" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M25 32h14" stroke="#79B7D9" stroke-width="3" stroke-linecap="round"/><path d="M29 39h6" stroke="#79B7D9" stroke-width="3" stroke-linecap="round"/>`),
+    'Для дома': svgWrap(`<path d="M24 16h16l6 8v24a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V24l6-8Z" fill="#E7F3EF" stroke="#233E35" stroke-width="2.2"/><path d="M31 16V9h8" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M35 28c4 1 8 4 9 10" stroke="#6FAE97" stroke-width="2.8" stroke-linecap="round"/><circle cx="30" cy="31" r="4" fill="#C9E5DB" stroke="#233E35" stroke-width="2"/>`),
+    'Прочее': svgWrap(`<rect x="16" y="18" width="32" height="30" rx="6" fill="#EEE9DE" stroke="#233E35" stroke-width="2.2"/><path d="M16 28h32M32 18v30" stroke="#C6B9A4" stroke-width="2.2"/><path d="M28 13h8" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/>`),
+    'Уже в корзине': svgWrap(`<circle cx="32" cy="32" r="20" fill="#DDEBDE" stroke="#233E35" stroke-width="2.2"/><path d="M23 32l6 6 12-13" stroke="#527F65" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`)
+  },
+  product: {
+    wine: svgWrap(`<path d="M26 8h12v15c0 5 7 9 7 16v14H19V39c0-7 7-11 7-16Z" fill="#78404D" stroke="#233E35" stroke-width="2.2"/><rect x="26" y="8" width="12" height="10" rx="2" fill="#B65E62"/><rect x="20" y="34" width="24" height="13" rx="2" fill="#F2E3C5"/>`),
+    beer: svgWrap(`<rect x="16" y="23" width="27" height="28" rx="5" fill="#E6B34F" stroke="#233E35" stroke-width="2.2"/><path d="M43 28h6q9 0 7 10t-13 6" stroke="#233E35" stroke-width="2.2"/><path d="M15 25v-6q4-8 12-4 8-7 15 0 6 0 5 10Z" fill="#FFF4D8" stroke="#233E35" stroke-width="2"/>`),
+    champagne: svgWrap(`<path d="M27 8h10v15c0 6 8 10 8 18v12H19V41c0-8 8-12 8-18Z" fill="#789460" stroke="#233E35" stroke-width="2.2"/><rect x="26" y="8" width="12" height="16" rx="2" fill="#D9B66E"/><path d="M20 35h24v13H20Z" fill="#F5E9CE"/>`),
+    spirits: svgWrap(`<rect x="25" y="9" width="14" height="10" rx="2" fill="#C5A675" stroke="#233E35" stroke-width="2"/><path d="M25 19h14v6l7 7v19H18V32l7-7Z" fill="#C58C54" stroke="#233E35" stroke-width="2.2"/><rect x="20" y="35" width="24" height="10" rx="2" fill="#F4E7CE"/>`),
+    wineglass: svgWrap(`<path d="M20 12h24l3 15a15 15 0 0 1-30 0Z" fill="#F7F1E7" stroke="#233E35" stroke-width="2.2"/><path d="M19 26h26q0 15-13 15T19 26" fill="#A54E60"/><path d="M32 42v12m-10 0h20" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/>`),
+
+    avocado: svgWrap(`<path d="M32 18c9 0 17 9 17 18S42 52 32 52 15 45 15 36s8-18 17-18Z" fill="#88C96C" stroke="#233E35" stroke-width="2.2"/><path d="M33 24c6 0 11 6 11 12s-4 11-11 11c-6 0-11-5-11-11s5-12 11-12Z" fill="#BEE4A6"/><circle cx="33" cy="37" r="6" fill="#9B6A3F"/><path d="M31 16c2-4 5-6 9-7" stroke="#5D9C4B" stroke-width="2.2" stroke-linecap="round"/>`),
+    tomato: svgWrap(`<circle cx="32" cy="34" r="14" fill="#E5655A" stroke="#233E35" stroke-width="2.2"/><path d="M31 18c3 4 7 6 12 6-1 2-3 4-6 5-2-2-4-5-6-11Z" fill="#5FAE64"/><path d="M31 18c-3 4-7 6-12 6 1 2 3 4 6 5 2-2 4-5 6-11Z" fill="#6FC375"/>`),
+    banana: svgWrap(`<path d="M18 35c4 10 18 15 28 6 4-3 6-6 8-12-7 4-14 6-22 6-5 0-9-1-14-3Z" fill="#F4D35E" stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 35c9 2 18 0 25-5" stroke="#E8B93A" stroke-width="2.2" stroke-linecap="round"/>`),
+    apple: svgWrap(`<circle cx="26" cy="35" r="12" fill="#E55E58" stroke="#233E35" stroke-width="2.2"/><circle cx="38" cy="35" r="12" fill="#E55E58" stroke="#233E35" stroke-width="2.2"/><path d="M32 22c0-5 2-9 7-11" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M34 16c4-3 8-3 12-1-2 4-6 6-10 6" fill="#6CB86D"/>`),
+    cucumber: svgWrap(`<rect x="16" y="26" width="34" height="12" rx="6" fill="#79BE6B" stroke="#233E35" stroke-width="2.2"/><circle cx="23" cy="32" r="1.5" fill="#D9F2C9"/><circle cx="31" cy="32" r="1.5" fill="#D9F2C9"/><circle cx="39" cy="32" r="1.5" fill="#D9F2C9"/>`),
+    carrot: svgWrap(`<path d="M21 21c10 3 17 11 21 21-11 3-21-2-26-12-2-4-2-7 5-9Z" fill="#F29B4B" stroke="#233E35" stroke-width="2.2"/><path d="M22 21c-3-5-3-8-2-11 5 1 8 3 11 7M26 20c1-5 3-8 7-10 1 5 0 8-2 11" stroke="#68B46A" stroke-width="2.2" stroke-linecap="round"/>`),
+    potato: svgWrap(`<path d="M19 32c0-8 6-14 15-14 8 0 14 5 14 14s-6 14-14 14c-9 0-15-6-15-14Z" fill="#D9B27A" stroke="#233E35" stroke-width="2.2"/><circle cx="28" cy="28" r="1.8" fill="#B18854"/><circle cx="38" cy="34" r="1.8" fill="#B18854"/><circle cx="29" cy="39" r="1.8" fill="#B18854"/>`),
+    onion: svgWrap(`<path d="M32 15c6 5 12 11 12 20 0 8-5 14-12 14s-12-6-12-14c0-9 6-15 12-20Z" fill="#E7D7C6" stroke="#233E35" stroke-width="2.2"/><path d="M32 15c0-3 1-5 4-7" stroke="#6CB86D" stroke-width="2.2" stroke-linecap="round"/><path d="M32 20v24" stroke="#D4BBA3" stroke-width="2"/>`),
+    garlic: svgWrap(`<path d="M28 21c0-6 4-10 10-10 0 5-1 8-4 10" fill="#6EB96D"/><path d="M32 18c8 0 13 6 13 15 0 9-5 15-13 15S19 42 19 33c0-9 5-15 13-15Z" fill="#F7F1E7" stroke="#233E35" stroke-width="2.2"/><path d="M32 20v26" stroke="#DDD3C6" stroke-width="2"/>`),
+    lemon: svgWrap(`<path d="M14 32c0-8 8-14 18-14s18 6 18 14-8 14-18 14-18-6-18-14Z" fill="#F4D35E" stroke="#233E35" stroke-width="2.2"/><path d="M18 32h28" stroke="#E6B930" stroke-width="2.2"/>`),
+    orange: svgWrap(`<circle cx="32" cy="33" r="14" fill="#F29B3D" stroke="#233E35" stroke-width="2.2"/><path d="M30 18c3-5 8-7 13-5-1 4-4 7-9 8" fill="#68B46A"/>`),
+    strawberry: svgWrap(`<path d="M32 21c9 0 14 7 14 14 0 8-6 14-14 14s-14-6-14-14c0-7 5-14 14-14Z" fill="#E45D64" stroke="#233E35" stroke-width="2.2"/><path d="M24 21c2-4 5-6 8-7 3 1 6 3 8 7" fill="#68B46A"/><g fill="#FFF3C8"><circle cx="26" cy="31" r="1.2"/><circle cx="33" cy="29" r="1.2"/><circle cx="38" cy="35" r="1.2"/><circle cx="29" cy="38" r="1.2"/></g>`),
+    grapes: svgWrap(`<circle cx="24" cy="29" r="5" fill="#8C69C6"/><circle cx="32" cy="26" r="5" fill="#8C69C6"/><circle cx="40" cy="29" r="5" fill="#8C69C6"/><circle cx="27" cy="37" r="5" fill="#8C69C6"/><circle cx="35" cy="37" r="5" fill="#8C69C6"/><path d="M30 18c3-4 7-6 12-5-1 4-4 6-8 7" fill="#68B46A"/><path d="M31 18c0 5 0 8-3 11" stroke="#233E35" stroke-width="2" stroke-linecap="round"/>`),
+    lettuce: svgWrap(`<path d="M17 35c0-9 6-16 15-16 2-4 7-6 12-5 0 4-1 7-4 9 4 3 7 8 7 13 0 9-7 15-15 15-9 0-15-7-15-16Z" fill="#91C86E" stroke="#233E35" stroke-width="2.2"/><path d="M22 35c4-3 10-5 18-5" stroke="#B7E49A" stroke-width="2.2" stroke-linecap="round"/>`),
+    mushroom: svgWrap(`<path d="M16 30c2-9 9-14 16-14s14 5 16 14H16Z" fill="#D4B295" stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"/><rect x="26" y="30" width="12" height="17" rx="5" fill="#F6EEE5" stroke="#233E35" stroke-width="2.2"/>`),
+    milk: svgWrap(`<path d="M24 12h16v10l4 6v20a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V18l4-6V12Z" fill="#F5FBFF" stroke="#233E35" stroke-width="2.2"/><path d="M24 22h20" stroke="#8BC5E8" stroke-width="3"/><path d="M31 31c4 2 6 5 6 9" stroke="#8BC5E8" stroke-width="2.8" stroke-linecap="round"/>`),
+    cheese: svgWrap(`<path d="M18 40V22l26 7v18H18Z" fill="#F2CC4D" stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"/><circle cx="31" cy="31" r="3" fill="#E8B93A"/><circle cx="38" cy="37" r="2.4" fill="#E8B93A"/><circle cx="26" cy="36" r="1.8" fill="#E8B93A"/>`),
+    eggs: svgWrap(`<ellipse cx="25" cy="34" rx="8" ry="11" fill="#F7F1E7" stroke="#233E35" stroke-width="2.2"/><ellipse cx="39" cy="34" rx="8" ry="11" fill="#F7F1E7" stroke="#233E35" stroke-width="2.2"/>`),
+    yogurt: svgWrap(`<path d="M23 22h18l-2 22H25l-2-22Z" fill="#F7F2FD" stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 22h22" stroke="#B58DD9" stroke-width="3" stroke-linecap="round"/><path d="M28 18h8" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/>`),
+    butter: svgWrap(`<rect x="17" y="28" width="30" height="16" rx="6" fill="#F4D35E" stroke="#233E35" stroke-width="2.2"/><path d="M20 24h24v6H20z" fill="#FFF5D1" stroke="#233E35" stroke-width="2"/>`),
+    chicken: svgWrap(`<path d="M19 35c0-7 5-12 12-12 4 0 6 1 9 4 6 0 10 4 10 10 0 7-5 12-12 12H31c-7 0-12-6-12-14Z" fill="#D98B6F" stroke="#233E35" stroke-width="2.2"/><circle cx="44" cy="21" r="5" fill="#F7F1E7" stroke="#233E35" stroke-width="2.2"/><circle cx="47" cy="18" r="2" fill="#F7F1E7" stroke="#233E35" stroke-width="2.2"/>`),
+    meat: svgWrap(`<path d="M22 24c5-6 13-7 19-3 7 4 10 13 4 21-5 6-14 9-22 6-7-3-9-15-1-24Z" fill="#C76E6A" stroke="#233E35" stroke-width="2.2"/><circle cx="37" cy="33" r="5" fill="#F6D9D5"/>`),
+    fish: svgWrap(`<path d="M13 34c8-12 21-17 31-11 6 3 8 11 7 17-9 4-19 5-31 0-4-2-7-4-7-6Z" fill="#78C7C9" stroke="#233E35" stroke-width="2.2"/><circle cx="39" cy="31" r="2" fill="#233E35"/><path d="M44 40l9 6V22l-9 6" fill="#A8E0E2" stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"/>`),
+    shrimp: svgWrap(`<path d="M45 23c-4-4-10-5-15-2-8 5-9 17-1 23 5 4 12 4 17 0" stroke="#E68A72" stroke-width="6" stroke-linecap="round"/><circle cx="43" cy="23" r="2" fill="#233E35"/><path d="M20 42l-4 5M25 45l-3 6M31 46l-1 6" stroke="#233E35" stroke-width="2" stroke-linecap="round"/>`),
+    pasta: svgWrap(`<path d="M20 42c0-9 5-16 12-16s12 7 12 16H20Z" fill="#F2CC75" stroke="#233E35" stroke-width="2.2"/><path d="M24 26h16" stroke="#C48A4A" stroke-width="2.2"/><path d="M27 22c0-4 2-7 5-9M37 22c0-4-2-7-5-9" stroke="#E2B85E" stroke-width="2" stroke-linecap="round"/>`),
+    rice: svgWrap(`<path d="M18 34c0-7 6-12 14-12s14 5 14 12v7H18v-7Z" fill="#DDB88A" stroke="#233E35" stroke-width="2.2"/><path d="M22 34c3-4 7-6 10-6 4 0 8 2 10 6" stroke="#F7F1E7" stroke-width="2.4" stroke-linecap="round"/>`),
+    grain: svgWrap(`<path d="M32 15v34" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M32 20c-8 2-11 7-11 12 6-1 10-5 11-12ZM32 28c8 2 11 7 11 12-6-1-10-5-11-12ZM32 36c-8 2-10 6-10 10 5-1 8-4 10-10ZM32 42c7 1 9 4 9 8-5-1-7-3-9-8Z" fill="#E8C166"/>`),
+    flour: svgWrap(`<path d="M18 22h28l-3 27H21l-3-27Z" fill="#E8D5B5" stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 31c3-3 7-4 11-4 3 0 6 1 8 4" stroke="#C48A4A" stroke-width="2.2" stroke-linecap="round"/>`),
+    sugar: svgWrap(`<rect x="21" y="20" width="22" height="28" rx="6" fill="#FAF7F0" stroke="#233E35" stroke-width="2.2"/><path d="M25 28h14M25 34h10" stroke="#D8CEC0" stroke-width="2.2" stroke-linecap="round"/>`),
+    salt: svgWrap(`<path d="M24 17h16l4 10v17a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V27l4-10Z" fill="#F4F8FB" stroke="#233E35" stroke-width="2.2"/><path d="M28 27h8" stroke="#93B4C6" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="36" r="4" fill="#CFE0EA"/>`),
+    oil: svgWrap(`<rect x="24" y="15" width="16" height="34" rx="8" fill="#F2D36A" stroke="#233E35" stroke-width="2.2"/><path d="M28 15V11h8v4" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M28 32h8" stroke="#D0A83E" stroke-width="2.4" stroke-linecap="round"/>`),
+    chocolate: svgWrap(`<rect x="20" y="18" width="24" height="30" rx="4" fill="#8B5A3C" stroke="#233E35" stroke-width="2.2"/><path d="M20 28h24M28 18v30M36 18v30" stroke="#C98A61" stroke-width="2"/>`),
+    cookies: svgWrap(`<circle cx="26" cy="34" r="10" fill="#D8A46A" stroke="#233E35" stroke-width="2.2"/><circle cx="39" cy="29" r="8" fill="#E1B17A" stroke="#233E35" stroke-width="2.2"/><g fill="#8B5A3C"><circle cx="24" cy="31" r="1.6"/><circle cx="29" cy="36" r="1.6"/><circle cx="40" cy="26" r="1.4"/></g>`),
+    bread: svgWrap(`<path d="M17 36c0-9 6-16 15-16 4 0 7 1 10 4 9 1 13 6 13 13 0 7-5 11-12 11H27c-6 0-10-5-10-12Z" fill="#E8B36A" stroke="#233E35" stroke-width="2.2"/><path d="M25 32c0-4 3-7 7-7M34 28c0-3 3-5 6-5" stroke="#FFF5D7" stroke-width="2.2" stroke-linecap="round"/>`),
+    croissant: svgWrap(`<path d="M18 38c4-10 13-16 24-16 2 5 1 10-2 14 4 0 7 1 10 4-5 5-11 7-18 7-8 0-14-3-18-9 1-1 2-1 4 0Z" fill="#E6B06D" stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"/><path d="M25 35c4 2 9 3 14 2" stroke="#F7D2A3" stroke-width="2.2" stroke-linecap="round"/>`),
+    baguette: svgWrap(`<path d="M15 34c0-4 3-8 7-10l20-8c5-2 10 0 12 4s0 9-5 11l-20 8c-7 3-14 0-14-5Z" fill="#E5B06C" stroke="#233E35" stroke-width="2.2"/><path d="M28 24l3 7M37 21l3 7M45 18l3 7" stroke="#FFF0C6" stroke-width="2.2" stroke-linecap="round"/>`),
+    juice: svgWrap(`<rect x="24" y="17" width="16" height="30" rx="4" fill="#F7D08A" stroke="#233E35" stroke-width="2.2"/><path d="M29 17V12h6v5" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M24 29h16" stroke="#F29B3D" stroke-width="2.6"/><circle cx="32" cy="36" r="4" fill="#F29B3D"/>`),
+    water: svgWrap(`<rect x="24" y="15" width="16" height="34" rx="8" fill="#D8F0FA" stroke="#233E35" stroke-width="2.2"/><path d="M28 15V11h8v4" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M28 31h8" stroke="#79B7D9" stroke-width="2.6" stroke-linecap="round"/><path d="M32 37c3 0 5-2 5-5s-3-7-5-10c-2 3-5 7-5 10s2 5 5 5Z" fill="#A6D8EB"/>`),
+    coffee: svgWrap(`<path d="M18 26h22v10c0 6-4 10-10 10h-2c-6 0-10-4-10-10V26Z" fill="#FFF8EE" stroke="#233E35" stroke-width="2.2"/><path d="M40 28h5c3 0 5 2 5 5s-2 5-5 5h-4" stroke="#233E35" stroke-width="2.2"/><path d="M24 21c0-3 2-5 2-8M31 21c0-3 2-5 2-8" stroke="#8B5A3C" stroke-width="2" stroke-linecap="round"/>`),
+    soap: svgWrap(`<rect x="18" y="24" width="28" height="18" rx="9" fill="#D8ECF7" stroke="#233E35" stroke-width="2.2"/><circle cx="24" cy="20" r="4" fill="#EAF5FB" stroke="#233E35" stroke-width="1.8"/><circle cx="39" cy="18" r="3" fill="#EAF5FB" stroke="#233E35" stroke-width="1.6"/>`),
+    shampoo: svgWrap(`<path d="M24 16h16l4 6v24a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V22l4-6Z" fill="#E7F3EF" stroke="#233E35" stroke-width="2.2"/><path d="M31 16V10h8" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="32" r="6" fill="#C9E5DB" stroke="#6FAE97" stroke-width="2"/>`),
+    paper: svgWrap(`<rect x="21" y="15" width="22" height="34" rx="8" fill="#F8F5EC" stroke="#233E35" stroke-width="2.2"/><circle cx="32" cy="31" r="6" fill="#EEE9DE" stroke="#D8CEC0" stroke-width="1.8"/><circle cx="32" cy="31" r="2.2" fill="#D8CEC0"/>`),
+    sponge: svgWrap(`<rect x="18" y="22" width="28" height="20" rx="6" fill="#F1D66B" stroke="#233E35" stroke-width="2.2"/><path d="M22 28h20M22 34h20" stroke="#D3B249" stroke-width="2" stroke-linecap="round"/>`),
+    detergent: svgWrap(`<path d="M24 15h16l4 8v22a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V23l4-8Z" fill="#EAF5FB" stroke="#233E35" stroke-width="2.2"/><path d="M28 15v-3h8v3" stroke="#233E35" stroke-width="2.2" stroke-linecap="round"/><path d="M27 31h10" stroke="#79B7D9" stroke-width="2.6" stroke-linecap="round"/><path d="M32 37c2-3 4-5 4-8a4 4 0 1 0-8 0c0 3 2 5 4 8Z" fill="#A6D8EB"/>`
+    ),
+    box: svgWrap(`<rect x="16" y="18" width="32" height="30" rx="6" fill="#EEE9DE" stroke="#233E35" stroke-width="2.2"/><path d="M16 28h32M32 18v30" stroke="#C6B9A4" stroke-width="2.2"/>`)
+  }
+};
+
+ICONS.product["meal"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="21" fill="#E7EBDF"/><circle cx="32" cy="32" r="13" fill="#E5B36F"/><path d="M22 30h20M25 36h14"/></g>`);
+ICONS.category["Готовые блюда"]=ICONS.product["meal"];
+ICONS.product["baby"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 18h23a15 15 0 0 1 15 15H16Z" fill="#C5B5E5"/><path d="M12 12v23h38"/><circle cx="23" cy="45" r="5" fill="#C5B5E5"/><circle cx="44" cy="45" r="5" fill="#C5B5E5"/></g>`);
+ICONS.category["Для детей"]=ICONS.product["baby"];
+ICONS.product["health"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="21" width="40" height="30" rx="7" fill="#F1CCD0"/><path d="M24 21v-8h16v8"/><path d="M32 27v18M23 36h18" stroke="#B95060" stroke-width="5"/></g>`);
+ICONS.category["Для здоровья"]=ICONS.product["health"];
+ICONS.product["garden"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 36V13M32 27Q10 26 15 13Q32 13 32 27M32 22Q51 20 50 9Q32 9 32 22" fill="#92C583"/><path d="M19 36h26l-4 17H23Z" fill="#D9AC86"/></g>`);
+ICONS.category["Дом и сад"]=ICONS.product["garden"];
+ICONS.product["pet"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g fill="#C69A77"><ellipse cx="32" cy="39" rx="14" ry="11"/><ellipse cx="16" cy="25" rx="5" ry="7"/><ellipse cx="27" cy="17" rx="5" ry="7"/><ellipse cx="39" cy="17" rx="5" ry="7"/><ellipse cx="49" cy="25" rx="5" ry="7"/></g></g>`);
+ICONS.category["Домашние животные"]=ICONS.product["pet"];
+ICONS.product["frozen"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="23" fill="#E1F2FA" stroke="none"/><path d="M32 10v44M13 21l38 22M13 43l38-22M25 15l7 7 7-7M25 49l7-7 7 7M14 30l10-3-3-10M50 34l-10 3 3 10M14 34l10 3-3 10M50 30l-10-3 3-10" stroke="#65A9CF"/></g>`);
+ICONS.category["Замороженные продукты"]=ICONS.product["frozen"];
+ICONS.product["stationery"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 43l27-27 9 9-27 27-12 3Z" fill="#E9C45E"/><path d="M38 21l9 9M16 43l9 9"/><path d="M13 55l5-12 7 9Z" fill="#E6C7A5"/></g>`);
+ICONS.category["Канцелярские товары"]=ICONS.product["stationery"];
+ICONS.product["candy"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 25L9 16v27l12-8M43 25l12-9v27l-12-8" fill="#B9D7A5"/><rect x="20" y="21" width="24" height="23" rx="8" fill="#E6A6B4"/></g>`);
+ICONS.category["Сладости и закуски"]=ICONS.product["candy"];
+ICONS.product["can"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="13" width="26" height="39" rx="5" fill="#DFAD85"/><path d="M19 20h26M19 45h26"/><rect x="21" y="26" width="22" height="14" rx="2" fill="#F8E8CF"/></g>`);
+ICONS.category["Консервы"]=ICONS.product["can"];
+ICONS.product["care"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="28" width="17" height="24" rx="4" fill="#E8B7C7"/><path d="M19 28V18h11v10"/><rect x="39" y="14" width="12" height="38" rx="4" fill="#D7C6EB"/><path d="M39 22h12"/></g>`);
+ICONS.category["Личный уход"]=ICONS.product["care"];
+ICONS.category["Мясо"]=ICONS.product["meat"];
+ICONS.category["Рыба и морепродукты"]=ICONS.product["fish"];
+ICONS.product["shirt"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 13l-13 9 7 12 7-4v23h18V30l7 4 7-12-13-9Q32 24 22 13Z" fill="#A4C6A0"/></g>`);
+ICONS.category["Одежда"]=ICONS.product["shirt"];
+ICONS.product["baking"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 32h26l-5 20H24Z" fill="#D9A17F"/><path d="M16 32q-3-10 8-12 0-12 13-9 10 1 11 12 8 4 0 9Z" fill="#F4D6A3"/></g>`);
+ICONS.category["Продукты для выпечки"]=ICONS.product["baking"];
+ICONS.product["plant"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 45Q6 10 53 12Q53 51 24 48Z" fill="#A3CB77"/><path d="M12 53L43 22M27 37l-2-12M32 33h12"/></g>`);
+ICONS.category["Растительные продукты"]=ICONS.product["plant"];
+ICONS.product["spice"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M43 18Q54 40 14 49Q32 36 31 22Z" fill="#DB7164"/><path d="M34 22Q33 12 44 10" stroke="#69A56C" stroke-width="4"/></g>`);
+ICONS.category["Специи, соусы и масла"]=ICONS.product["spice"];
+ICONS.category["Алкоголь"]=ICONS.product["wineglass"];
+ICONS.category["Сухие продукты"]=ICONS.product["grain"];
+ICONS.product["cleaning"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 23h18l5 8v20H19V31Z" fill="#9BD4C6"/><path d="M27 23v-9h19v7H35v2M46 14h6"/></g>`);
+ICONS.category["Уборка и стирка"]=ICONS.product["cleaning"];
+ICONS.category["Чай и кофе"]=ICONS.product["coffee"];
+ICONS.product["electronics"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="12" width="34" height="29" rx="3" fill="#9EBBCB"/><path d="M15 41h34l8 10H7Z" fill="#D3DFE4"/><path d="M23 46h18"/></g>`);
+ICONS.category["Электроника"]=ICONS.product["electronics"];
+ICONS.product["lipstick"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="30" width="16" height="23" rx="3" fill="#D8B88A"/><path d="M27 30V15l10-7v22Z" fill="#C96578"/></g>`);
+ICONS.category["Косметика"]=ICONS.product["lipstick"];
+ICONS.category["Сыры и деликатесы"]=ICONS.product["cheese"];
+ICONS.product["nuts"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12q-19 0-19 20t19 20q19 0 19-20T32 12Z" fill="#D4AE80"/><path d="M32 14q-10 10 0 18t0 18"/></g>`);
+ICONS.category["Орехи и сухофрукты"]=ICONS.product["nuts"];
+ICONS.product["gift"]=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="25" width="38" height="28" rx="3" fill="#E8BBC2"/><rect x="10" y="19" width="44" height="10" rx="2" fill="#E8BBC2"/><path d="M32 19v34M32 19Q9 18 19 9Q29 5 32 19Q35 5 45 9Q55 18 32 19" stroke="#AA6575"/></g>`);
+ICONS.category["Праздники и подарки"]=ICONS.product["gift"];
+const expandedEntries=[{"name": "Пицца", "key": "meal", "cat": "Готовые блюда"}, {"name": "Суши", "key": "meal", "cat": "Готовые блюда"}, {"name": "Роллы", "key": "meal", "cat": "Готовые блюда"}, {"name": "Готовый салат", "key": "meal", "cat": "Готовые блюда"}, {"name": "Суп готовый", "key": "meal", "cat": "Готовые блюда"}, {"name": "Сэндвич", "key": "meal", "cat": "Готовые блюда"}, {"name": "Подгузники", "key": "baby", "cat": "Для детей"}, {"name": "Детское питание", "key": "baby", "cat": "Для детей"}, {"name": "Детские салфетки", "key": "baby", "cat": "Для детей"}, {"name": "Пустышка", "key": "baby", "cat": "Для детей"}, {"name": "Пластырь", "key": "health", "cat": "Для здоровья"}, {"name": "Бинт", "key": "health", "cat": "Для здоровья"}, {"name": "Витамины", "key": "health", "cat": "Для здоровья"}, {"name": "Термометр", "key": "health", "cat": "Для здоровья"}, {"name": "Антисептик", "key": "health", "cat": "Для здоровья"}, {"name": "Грунт", "key": "garden", "cat": "Дом и сад"}, {"name": "Удобрение", "key": "garden", "cat": "Дом и сад"}, {"name": "Семена", "key": "garden", "cat": "Дом и сад"}, {"name": "Цветочный горшок", "key": "garden", "cat": "Дом и сад"}, {"name": "Лейка", "key": "garden", "cat": "Дом и сад"}, {"name": "Корм для кошек", "key": "pet", "cat": "Домашние животные"}, {"name": "Корм для собак", "key": "pet", "cat": "Домашние животные"}, {"name": "Наполнитель для туалета", "key": "pet", "cat": "Домашние животные"}, {"name": "Лакомство для собак", "key": "pet", "cat": "Домашние животные"}, {"name": "Замороженные овощи", "key": "frozen", "cat": "Замороженные продукты"}, {"name": "Замороженные ягоды", "key": "frozen", "cat": "Замороженные продукты"}, {"name": "Пельмени", "key": "frozen", "cat": "Замороженные продукты"}, {"name": "Вареники", "key": "frozen", "cat": "Замороженные продукты"}, {"name": "Мороженое", "key": "frozen", "cat": "Замороженные продукты"}, {"name": "Наггетсы", "key": "frozen", "cat": "Замороженные продукты"}, {"name": "Ручка", "key": "stationery", "cat": "Канцелярские товары"}, {"name": "Карандаш", "key": "stationery", "cat": "Канцелярские товары"}, {"name": "Тетрадь", "key": "stationery", "cat": "Канцелярские товары"}, {"name": "Блокнот", "key": "stationery", "cat": "Канцелярские товары"}, {"name": "Скотч", "key": "stationery", "cat": "Канцелярские товары"}, {"name": "Клей", "key": "stationery", "cat": "Канцелярские товары"}, {"name": "Конфеты", "key": "candy", "cat": "Сладости и закуски"}, {"name": "Торт", "key": "candy", "cat": "Сладости и закуски"}, {"name": "Пирожное", "key": "candy", "cat": "Сладости и закуски"}, {"name": "Мармелад", "key": "candy", "cat": "Сладости и закуски"}, {"name": "Чипсы", "key": "candy", "cat": "Сладости и закуски"}, {"name": "Сухарики", "key": "candy", "cat": "Сладости и закуски"}, {"name": "Попкорн", "key": "candy", "cat": "Сладости и закуски"}, {"name": "Зефир", "key": "candy", "cat": "Сладости и закуски"}, {"name": "Консервы", "key": "can", "cat": "Консервы"}, {"name": "Тушёнка", "key": "can", "cat": "Консервы"}, {"name": "Кукуруза консервированная", "key": "can", "cat": "Консервы"}, {"name": "Горошек консервированный", "key": "can", "cat": "Консервы"}, {"name": "Фасоль консервированная", "key": "can", "cat": "Консервы"}, {"name": "Оливки", "key": "can", "cat": "Консервы"}, {"name": "Маслины", "key": "can", "cat": "Консервы"}, {"name": "Зубная паста", "key": "care", "cat": "Личный уход"}, {"name": "Зубная щётка", "key": "care", "cat": "Личный уход"}, {"name": "Дезодорант", "key": "care", "cat": "Личный уход"}, {"name": "Крем для лица", "key": "care", "cat": "Личный уход"}, {"name": "Косметика", "key": "care", "cat": "Личный уход"}, {"name": "Ватные диски", "key": "care", "cat": "Личный уход"}, {"name": "Прокладки", "key": "care", "cat": "Личный уход"}, {"name": "Бритва", "key": "care", "cat": "Личный уход"}, {"name": "Свинина", "key": "meat", "cat": "Мясо"}, {"name": "Индейка", "key": "meat", "cat": "Мясо"}, {"name": "Стейк", "key": "meat", "cat": "Мясо"}, {"name": "Колбаса", "key": "meat", "cat": "Мясо"}, {"name": "Сосиски", "key": "meat", "cat": "Мясо"}, {"name": "Ветчина", "key": "meat", "cat": "Мясо"}, {"name": "Бекон", "key": "meat", "cat": "Мясо"}, {"name": "Треска", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Скумбрия", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Сёмга", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Форель", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Тунец", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Мидии", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Кальмары", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Краб", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Футболка", "key": "shirt", "cat": "Одежда"}, {"name": "Носки", "key": "shirt", "cat": "Одежда"}, {"name": "Колготки", "key": "shirt", "cat": "Одежда"}, {"name": "Брюки", "key": "shirt", "cat": "Одежда"}, {"name": "Платье", "key": "shirt", "cat": "Одежда"}, {"name": "Бельё", "key": "shirt", "cat": "Одежда"}, {"name": "Разрыхлитель", "key": "baking", "cat": "Продукты для выпечки"}, {"name": "Дрожжи", "key": "baking", "cat": "Продукты для выпечки"}, {"name": "Ванилин", "key": "baking", "cat": "Продукты для выпечки"}, {"name": "Крахмал", "key": "baking", "cat": "Продукты для выпечки"}, {"name": "Сода пищевая", "key": "baking", "cat": "Продукты для выпечки"}, {"name": "Какао", "key": "baking", "cat": "Продукты для выпечки"}, {"name": "Тофу", "key": "plant", "cat": "Растительные продукты"}, {"name": "Растительное молоко", "key": "plant", "cat": "Растительные продукты"}, {"name": "Соевое молоко", "key": "plant", "cat": "Растительные продукты"}, {"name": "Овсяное молоко", "key": "plant", "cat": "Растительные продукты"}, {"name": "Миндальное молоко", "key": "plant", "cat": "Растительные продукты"}, {"name": "Темпе", "key": "plant", "cat": "Растительные продукты"}, {"name": "Перец чёрный", "key": "spice", "cat": "Специи, соусы и масла"}, {"name": "Паприка", "key": "spice", "cat": "Специи, соусы и масла"}, {"name": "Куркума", "key": "spice", "cat": "Специи, соусы и масла"}, {"name": "Корица", "key": "spice", "cat": "Специи, соусы и масла"}, {"name": "Кетчуп", "key": "spice", "cat": "Специи, соусы и масла"}, {"name": "Майонез", "key": "spice", "cat": "Специи, соусы и масла"}, {"name": "Горчица", "key": "spice", "cat": "Специи, соусы и масла"}, {"name": "Соевый соус", "key": "spice", "cat": "Специи, соусы и масла"}, {"name": "Уксус", "key": "spice", "cat": "Специи, соусы и масла"}, {"name": "Красное вино", "key": "wineglass", "cat": "Алкоголь"}, {"name": "Белое вино", "key": "wineglass", "cat": "Алкоголь"}, {"name": "Просекко", "key": "wineglass", "cat": "Алкоголь"}, {"name": "Коньяк", "key": "wineglass", "cat": "Алкоголь"}, {"name": "Ром", "key": "wineglass", "cat": "Алкоголь"}, {"name": "Джин", "key": "wineglass", "cat": "Алкоголь"}, {"name": "Водка", "key": "wineglass", "cat": "Алкоголь"}, {"name": "Текила", "key": "wineglass", "cat": "Алкоголь"}, {"name": "Булгур", "key": "grain", "cat": "Сухие продукты"}, {"name": "Киноа", "key": "grain", "cat": "Сухие продукты"}, {"name": "Чечевица", "key": "grain", "cat": "Сухие продукты"}, {"name": "Нут", "key": "grain", "cat": "Сухие продукты"}, {"name": "Фасоль сухая", "key": "grain", "cat": "Сухие продукты"}, {"name": "Кускус", "key": "grain", "cat": "Сухие продукты"}, {"name": "Мюсли", "key": "grain", "cat": "Сухие продукты"}, {"name": "Стиральный порошок", "key": "cleaning", "cat": "Уборка и стирка"}, {"name": "Кондиционер для белья", "key": "cleaning", "cat": "Уборка и стирка"}, {"name": "Средство для пола", "key": "cleaning", "cat": "Уборка и стирка"}, {"name": "Средство для стекол", "key": "cleaning", "cat": "Уборка и стирка"}, {"name": "Отбеливатель", "key": "cleaning", "cat": "Уборка и стирка"}, {"name": "Мусорные пакеты", "key": "cleaning", "cat": "Уборка и стирка"}, {"name": "Чай зелёный", "key": "coffee", "cat": "Чай и кофе"}, {"name": "Чай чёрный", "key": "coffee", "cat": "Чай и кофе"}, {"name": "Кофе зерновой", "key": "coffee", "cat": "Чай и кофе"}, {"name": "Кофе молотый", "key": "coffee", "cat": "Чай и кофе"}, {"name": "Батарейки", "key": "electronics", "cat": "Электроника"}, {"name": "Зарядка", "key": "electronics", "cat": "Электроника"}, {"name": "Кабель USB", "key": "electronics", "cat": "Электроника"}, {"name": "Наушники", "key": "electronics", "cat": "Электроника"}, {"name": "Лампочка", "key": "electronics", "cat": "Электроника"}, {"name": "Помада", "key": "lipstick", "cat": "Косметика"}, {"name": "Тушь", "key": "lipstick", "cat": "Косметика"}, {"name": "Тональный крем", "key": "lipstick", "cat": "Косметика"}, {"name": "Пудра", "key": "lipstick", "cat": "Косметика"}, {"name": "Сыворотка", "key": "lipstick", "cat": "Косметика"}, {"name": "Солнцезащитный крем", "key": "lipstick", "cat": "Косметика"}, {"name": "Бри", "key": "cheese", "cat": "Сыры и деликатесы"}, {"name": "Камамбер", "key": "cheese", "cat": "Сыры и деликатесы"}, {"name": "Пармезан", "key": "cheese", "cat": "Сыры и деликатесы"}, {"name": "Моцарелла", "key": "cheese", "cat": "Сыры и деликатесы"}, {"name": "Буррата", "key": "cheese", "cat": "Сыры и деликатесы"}, {"name": "Миндаль", "key": "nuts", "cat": "Орехи и сухофрукты"}, {"name": "Кешью", "key": "nuts", "cat": "Орехи и сухофрукты"}, {"name": "Фундук", "key": "nuts", "cat": "Орехи и сухофрукты"}, {"name": "Грецкие орехи", "key": "nuts", "cat": "Орехи и сухофрукты"}, {"name": "Изюм", "key": "nuts", "cat": "Орехи и сухофрукты"}, {"name": "Курага", "key": "nuts", "cat": "Орехи и сухофрукты"}, {"name": "Чернослив", "key": "nuts", "cat": "Орехи и сухофрукты"}, {"name": "Подарок", "key": "gift", "cat": "Праздники и подарки"}, {"name": "Подарочная упаковка", "key": "gift", "cat": "Праздники и подарки"}, {"name": "Свечи", "key": "gift", "cat": "Праздники и подарки"}, {"name": "Воздушные шары", "key": "gift", "cat": "Праздники и подарки"}, {"name": "Курица", "key": "meat", "cat": "Мясо"}, {"name": "Куриное филе", "key": "meat", "cat": "Мясо"}, {"name": "Мясо", "key": "meat", "cat": "Мясо"}, {"name": "Говядина", "key": "meat", "cat": "Мясо"}, {"name": "Фарш", "key": "meat", "cat": "Мясо"}, {"name": "Рыба", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Креветки", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Лосось", "key": "fish", "cat": "Рыба и морепродукты"}, {"name": "Кофе", "key": "coffee", "cat": "Чай и кофе"}, {"name": "Чай", "key": "coffee", "cat": "Чай и кофе"}, {"name": "Шоколад", "key": "chocolate", "cat": "Сладости и закуски"}, {"name": "Печенье", "key": "chocolate", "cat": "Сладости и закуски"}, {"name": "Масло растительное", "key": "oil", "cat": "Специи, соусы и масла"}, {"name": "Растительное масло", "key": "oil", "cat": "Специи, соусы и масла"}, {"name": "Оливковое масло", "key": "oil", "cat": "Специи, соусы и масла"}, {"name": "Соль", "key": "oil", "cat": "Специи, соусы и масла"}, {"name": "Мука", "key": "flour", "cat": "Продукты для выпечки"}, {"name": "Сахар", "key": "flour", "cat": "Продукты для выпечки"}, {"name": "Рис", "key": "grain", "cat": "Сухие продукты"}, {"name": "Гречка", "key": "grain", "cat": "Сухие продукты"}, {"name": "Крупа", "key": "grain", "cat": "Сухие продукты"}, {"name": "Овсянка", "key": "grain", "cat": "Сухие продукты"}, {"name": "Макароны", "key": "grain", "cat": "Сухие продукты"}, {"name": "Спагетти", "key": "grain", "cat": "Сухие продукты"}, {"name": "Мыло", "key": "shampoo", "cat": "Личный уход"}, {"name": "Шампунь", "key": "shampoo", "cat": "Личный уход"}, {"name": "Моющее средство", "key": "detergent", "cat": "Уборка и стирка"}, {"name": "Средство для посуды", "key": "detergent", "cat": "Уборка и стирка"}, {"name": "Губка", "key": "detergent", "cat": "Уборка и стирка"}];
+
+ICONS.product.tools=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 45 34 27q-5-10 3-16l3 9 8 2 7-7q3 13-9 16l-20 23q-4 4-9 0t-1-9Z" fill="#A9BEC9"/><path d="m14 13 8-4 17 20-6 6Z" fill="#D9A17F"/><path d="m32 34 5-5 16 15q5 5 0 9t-9-1Z" fill="#827BC5"/></g>`);
+ICONS.product.grill=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 53l5-16m19 16-5-16M23 47h18"/><path d="M11 28h42l-4 12H15Z" fill="#A8B5C4"/><path d="M12 28h40"/><path d="M22 23q-5-7 1-13m9 13q-5-8 1-15m9 15q-5-7 1-13" stroke="#D97E5A" stroke-width="3"/><path d="M18 33h28" stroke="#F1D4AA"/></g>`);
+ICONS.product.construction=svgWrap(`<g stroke="#233E35" stroke-width="2.2" stroke-linejoin="round"><rect x="9" y="29" width="46" height="24" rx="2" fill="#D99A7F"/><path d="M9 41h46M23 29v12m19-12v12M16 41v12m17-12v12m16-12v12"/><path d="M23 27q-1-13 9-16 10 3 9 16Z" fill="#EBC76D"/><rect x="19" y="24" width="26" height="5" rx="2" fill="#F3D785"/><path d="M32 11v9"/></g>`);
+ICONS.category["Инструменты"]=ICONS.product.tools;
+ICONS.category["Для мангала"]=ICONS.product.grill;
+ICONS.category["Для строительства"]=ICONS.product.construction;
+
+function vectorIcon(kind, key, cls='thumb'){
+  const custom = kind==='category' ? customCategories().find(x=>x.name===key) : null;
+  const html = custom ? (Object.hasOwn(ICONS.product,custom.key)?ICONS.product[custom.key]:ICONS.product.box) : (Object.hasOwn(ICONS[kind]||{},key)?ICONS[kind][key]:ICONS.product.box);
+  const span = document.createElement('span');
+  span.className = `vector ${cls}`;
+  span.setAttribute('aria-hidden','true');
+  span.innerHTML = html;
+  return span;
+}
+
+const BASE_NAMES = ["Авокадо", "Помидоры", "Бананы", "Яблоки", "Огурцы", "Морковь", "Картофель", "Лук", "Чеснок", "Лимон", "Апельсины", "Клубника", "Виноград", "Салат", "Грибы", "Молоко", "Сыр", "Яйца", "Йогурт", "Сливочное масло", "Курица", "Мясо", "Рыба", "Креветки", "Макароны", "Рис", "Крупа", "Мука", "Сахар", "Соль", "Растительное масло", "Шоколад", "Печенье", "Хлеб", "Круассаны", "Багет", "Сок", "Вода", "Кофе", "Мыло", "Шампунь", "Салфетки", "Губка", "Моющее средство"];
+const normalize = n => String(n).trim().toLowerCase().replace(/ё/g,'е');
+const baseEntries = PRODUCT_LIBRARY.map((x,i)=>({name:BASE_NAMES[i],key:x.key,cat:PRODUCT_CATEGORIES[x.cat],rx:x.rx}));
+const extraEntries = [ ['Молоко без лактозы','milk',2],['Кефир','milk',2],['Творог','yogurt',2],['Сметана','yogurt',2],['Сливки','yogurt',2],['Лосось','fish',3],['Куриное филе','chicken',3],['Говядина','meat',3],['Фарш','meat',3],['Гречка','grain',4],['Овсянка','grain',4],['Чай','coffee',6],['Брокколи','lettuce',1],['Цветная капуста','lettuce',1],['Груша',null,1],['Перец',null,1],['Мандарины','orange',1],['Мороженое',null,2],['Туалетная бумага','paper',7],['Средство для посуды','detergent',7],['Оливковое масло','oil',4],['Спагетти','pasta',4],['Томаты черри','tomato',1] ].map(([name,key,cat])=>({name,key,cat:PRODUCT_CATEGORIES[cat]}));
+const drinkEntries = [{name:"Вино",key:"wine",rx:"(^|\\s)вин[оауы](\\s|$)|просекко|каберне|мерло"},{name:"Пиво",key:"beer",rx:"(^|\\s)пив[оауы](\\s|$)"},{name:"Шампанское",key:"champagne",rx:"шампанск|игрист"},{name:"Виски",key:"spirits",rx:"виски|коньяк|водк|(^|\\s)ром(\\s|$)|текил|(^|\\s)джин(\\s|$)"}];
+const drinkCategory=()=>categoryNames().find(x=>["алкоголь","алкогольные напитки"].includes(normalize(x)))||"Напитки";
+const hardwareEntries=[{"name":"Молоток","key":"tools","cat":"Инструменты"},{"name":"Отвёртка","key":"tools","cat":"Инструменты"},{"name":"Шуруповёрт","key":"tools","cat":"Инструменты"},{"name":"Дрель","key":"tools","cat":"Инструменты"},{"name":"Перфоратор","key":"tools","cat":"Инструменты"},{"name":"Плоскогубцы","key":"tools","cat":"Инструменты"},{"name":"Пассатижи","key":"tools","cat":"Инструменты"},{"name":"Гаечный ключ","key":"tools","cat":"Инструменты"},{"name":"Рулетка","key":"tools","cat":"Инструменты"},{"name":"Уровень строительный","key":"tools","cat":"Инструменты"},{"name":"Ножовка","key":"tools","cat":"Инструменты"},{"name":"Лобзик","key":"tools","cat":"Инструменты"},{"name":"Болгарка","key":"tools","cat":"Инструменты"},{"name":"Набор инструментов","key":"tools","cat":"Инструменты"},{"name":"Сверло","key":"tools","cat":"Инструменты"},{"name":"Биты для шуруповёрта","key":"tools","cat":"Инструменты"},{"name":"Струбцина","key":"tools","cat":"Инструменты"},{"name":"Шпатель","key":"tools","cat":"Инструменты"},{"name":"Уголь","key":"grill","cat":"Для мангала"},{"name":"Древесный уголь","key":"grill","cat":"Для мангала"},{"name":"Жидкость для розжига","key":"grill","cat":"Для мангала"},{"name":"Розжиг","key":"grill","cat":"Для мангала"},{"name":"Шампуры","key":"grill","cat":"Для мангала"},{"name":"Решётка для гриля","key":"grill","cat":"Для мангала"},{"name":"Мангал","key":"grill","cat":"Для мангала"},{"name":"Дрова","key":"grill","cat":"Для мангала"},{"name":"Брикеты для гриля","key":"grill","cat":"Для мангала"},{"name":"Щипцы для гриля","key":"grill","cat":"Для мангала"},{"name":"Стартер для розжига","key":"grill","cat":"Для мангала"},{"name":"Цемент","key":"construction","cat":"Для строительства"},{"name":"Кирпич","key":"construction","cat":"Для строительства"},{"name":"Саморезы","key":"construction","cat":"Для строительства"},{"name":"Гвозди","key":"construction","cat":"Для строительства"},{"name":"Шурупы","key":"construction","cat":"Для строительства"},{"name":"Дюбели","key":"construction","cat":"Для строительства"},{"name":"Анкеры","key":"construction","cat":"Для строительства"},{"name":"Монтажная пена","key":"construction","cat":"Для строительства"},{"name":"Герметик","key":"construction","cat":"Для строительства"},{"name":"Штукатурка","key":"construction","cat":"Для строительства"},{"name":"Шпаклёвка","key":"construction","cat":"Для строительства"},{"name":"Грунтовка","key":"construction","cat":"Для строительства"},{"name":"Краска для стен","key":"construction","cat":"Для строительства"},{"name":"Гипсокартон","key":"construction","cat":"Для строительства"},{"name":"Фанера","key":"construction","cat":"Для строительства"},{"name":"Бетон","key":"construction","cat":"Для строительства"},{"name":"Строительный песок","key":"construction","cat":"Для строительства"},{"name":"Плиточный клей","key":"construction","cat":"Для строительства"},{"name":"Керамическая плитка","key":"construction","cat":"Для строительства"},{"name":"Ламинат","key":"construction","cat":"Для строительства"},{"name":"Обои","key":"construction","cat":"Для строительства"},{"name":"Плинтус","key":"construction","cat":"Для строительства"},{"name":"Строительная смесь","key":"construction","cat":"Для строительства"},{"name":"Доски","key":"construction","cat":"Для строительства"},{"name":"Брус","key":"construction","cat":"Для строительства"}];
+function hardwareMatch(n){
+ const word=(pattern)=>new RegExp('(?:^|[^а-яa-z])(?:'+pattern+')(?=$|[^а-яa-z])','u').test(n);
+ const found=(cat,key)=>({cat,key});
+ if(!word('активированн[а-я]*|активн[а-я]*|таблет[а-я]*|угольн[а-я]* фильтр[а-я]*') && word('уголь|угля|углем|угли|углей|дров[а-я]*|розжиг[а-я]*|шампур[а-я]*|мангал[а-я]*|гриль|гриля|барбекю') && !word('мясо|куриц[а-я]*|курин[а-я]*|рыб[а-я]*|овощ[а-я]*|колбас[а-я]*|сосиск[а-я]*|соус[а-я]*|стейк[а-я]*|сыр[а-я]*|шашлык[а-я]*|приправ[а-я]*'))return found('Для мангала','grill');
+ if(word('молоток|молотк[а-я]*|отвертк[а-я]*|шуруповерт[а-я]*|дрел[а-я]*|дрель|перфоратор[а-я]*|плоскогубц[а-я]*|пассатиж[а-я]*|гаечн[а-я]* ключ[а-я]*|разводн[а-я]* ключ[а-я]*|рулетк[а-я]*|рулетка|строительн[а-я]* уров[а-я]*|уровень строительн[а-я]*|ножовк[а-я]*|лобзик[а-я]*|болгарк[а-я]*|сверло|сверла|сверл|сверлом|сверлами|бит[а-я]* для шуруповерт[а-я]*|струбцин[а-я]*|шпател[а-я]*|шпатель|набор инструмент[а-я]*'))return found('Инструменты','tools');
+ if(word('цемент[а-я]*|кирпич[а-я]*|саморез[а-я]*|гвозд[а-я]*|шуруп[а-я]*|дюбел[а-я]*|дюбель|анкер[а-я]*|монтажн[а-я]* пен[а-я]*|герметик[а-я]*|штукатурк[а-я]*|шпаклевк[а-я]*|шпатлевк[а-я]*|грунтовк[а-я]*|краск[а-я]* для стен|гипсокартон[а-я]*|фанер[а-я]*|бетон[а-я]*|строительн[а-я]* пес[а-я]*|плиточн[а-я]* кле[а-я]*|керамическ[а-я]* плитк[а-я]*|ламинат[а-я]*|обои|обоев|плинтус[а-я]*|строительн[а-я]* смес[а-я]*|доска|доски|досок|доску|досками|брус|бруса|брусы|брусов')&&!word('разделочн[а-я]*|шоколад[а-я]*|косметическ[а-я]*'))return found('Для строительства','construction');
+ return null;
+}
+function entries(){const m=new Map();for(const x of [...baseEntries,...extraEntries,...expandedEntries.map(x=>({...x,key:([...baseEntries,...extraEntries].find(y=>normalize(y.name)===normalize(x.name))?.key)||x.key})),...drinkEntries.map(x=>({...x,cat:drinkCategory()})),...hardwareEntries,...state.catalog])m.set(normalize(x.name),x);return [...m.values()]}
+function matchProduct(name){const n=normalize(name);return entries().find(x=>normalize(x.name)===n)||hardwareMatch(n)||drinkEntries.map(x=>({...x,cat:drinkCategory()})).find(x=>new RegExp(x.rx,'i').test(name))||expandedEntries.find(x=>normalize(x.name).length>=4&&n.includes(normalize(x.name)))||PRODUCT_LIBRARY.find(x=>new RegExp(x.rx,'i').test(name));}
+function autoCategory(name){
+  const found = matchProduct(name);
+  return found ? (PRODUCT_CATEGORIES[found.cat] || found.cat) : 'Прочее';
+}
+function productIconKey(item){
+  const found = matchProduct(item.name);
+  return found ? found.key : null;
+}
+
+let filter = 'Все';
+const $ = id => document.getElementById(id);
+const storageKey = 'he-ru-personal-v1';
+let state = {active:'home',lists:[{id:'home',name:'Домой',items:[]}]};
+try{const saved=localStorage.getItem(storageKey);if(saved)state=JSON.parse(saved)}catch(e){$('notice').textContent='Не удалось прочитать сохранённые данные'}
+state.catalog=Array.isArray(state.catalog)?state.catalog:[];
+const uid = ()=> crypto.randomUUID();
+state.schemaVersion=5;
+for(const l of state.lists){if(!l.id)l.id=uid();for(const i of l.items){if(!i.id)i.id=uid();}}
+const current = ()=> state.lists.find(l=>l.id===state.active) || state.lists[0];
+function save(){if(family){persistEdit();return;}if(readOnly()){render();return;}try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){$('notice').textContent='Не удалось сохранить данные'}render()}
+function el(tag,text){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x}
+function drawSuggestions(){const q=normalize($('name').value);$('suggestions').replaceChildren();if(!q)return;const matches=entries().filter(x=>normalize(x.name).includes(q)).sort((a,b)=>Number(normalize(b.name).startsWith(q))-Number(normalize(a.name).startsWith(q))||a.name.localeCompare(b.name,'ru')).slice(0,7);for(const x of matches){const b=el('button');b.type='button';b.className='suggestion';const label=el('span',x.name);label.append(el('small',x.cat));b.append(x.key?vectorIcon('product',x.key,'thumb'):vectorIcon('category',x.cat,'thumb'),label);b.onclick=()=>{$('name').value=x.name;$('cat').value=x.cat;$('suggestions').replaceChildren();$('qty').focus()};$('suggestions').append(b)}}
+function drawCatalog(){ $('customEntries').replaceChildren();for(const x of state.catalog){const r=el('div');r.className='catalog-entry';const t=el('span',x.name);t.className='grow';t.append(el('small',' · '+x.cat));const edit=el('button','✎');edit.type='button';edit.className='light';edit.onclick=()=>{$('customName').value=x.name;$('customCat').value=x.cat;$('customIcon').value=x.key||'';previewIcon();};const b=el('button','×');b.type='button';b.className='light';b.onclick=()=>{if(busy||pending||readOnly())return;state.catalog=state.catalog.filter(y=>normalize(y.name)!==normalize(x.name));save()};r.append(x.key?vectorIcon('product',x.key,'thumb'):vectorIcon('category',x.cat,'thumb'),t,edit,b);$('customEntries').append(r)}}
+function previewIcon(){const k=$('customIcon').value;$('iconPreview').replaceChildren(k?vectorIcon('product',k,'thumb'):vectorIcon('category',$('customCat').value,'thumb'))}
+function customCategories(){return Array.isArray(state.categories)?state.categories:[]}
+function categoryNames(){return [...new Set([...CATEGORY_ORDER.slice(1,-1),...customCategories().map(x=>x.name),...state.lists.flatMap(l=>l.items.map(i=>i.cat)),...state.catalog.map(x=>x.cat)])].filter(x=>typeof x==='string'&&x&&x!=='Все'&&x!=='Уже в корзине'&&x!=='auto')}
+let editingCategory=null;
+function fillCategories(){for(const id of ['cat','customCat']){const field=$(id),old=field.value;field.replaceChildren();if(id==='cat'){const o=el('option','Автоматическая категория');o.value='auto';field.append(o)}for(const name of categoryNames()){const o=el('option',name);o.value=name;field.append(o)}if([...field.options].some(o=>o.value===old))field.value=old;}}
+function categoryPreview(){$('categoryPreview').replaceChildren(vectorIcon('product',$('categoryIcon').value,'thumb'))}
+function resetCategory(){editingCategory=null;$('categoryName').value='';$('categoryIcon').value='box';categoryPreview()}
+function drawCategories(){fillCategories();$('categoryEntries').replaceChildren();for(const x of customCategories()){const r=el('div');r.className='catalog-entry';const t=el('span',x.name);t.className='grow';const e=el('button','✎');e.type='button';e.className='light';e.onclick=()=>{if(busy||pending)return;editingCategory=x.name;$('categoryName').value=x.name;$('categoryIcon').value=x.key;categoryPreview()};const d=el('button','×');d.type='button';d.className='light';d.onclick=()=>{if(busy||pending||readOnly())return;if(!confirm(CATEGORY_ORDER.includes(x.name)?'Удалить свою настройку категории? Стандартная категория останется.':'Удалить категорию? Товары будут перенесены в «Прочее».'))return;if(!CATEGORY_ORDER.includes(x.name)){for(const l of state.lists)for(const i of l.items)if(i.cat===x.name)i.cat='Прочее';for(const i of state.catalog)if(i.cat===x.name)i.cat='Прочее';}state.categories=customCategories().filter(c=>c.name!==x.name);if(filter===x.name)filter='Все';resetCategory();save()};r.append(vectorIcon('category',x.name),t,e,d);$('categoryEntries').append(r)}}
+const purchasedOpen = new Map();
+function render(){if(!["Все",...categoryNames()].includes(filter))filter="Все";drawCategories();drawCatalog();drawSuggestions();
+  $('libIcon').replaceChildren(vectorIcon('category','Все','thumb small'));
+  const l = current();
+  $('lists').replaceChildren();
+  for(const a of state.lists){const o=el('option',a.name);o.value=a.id;$('lists').append(o)}
+  $('lists').value = l.id;
+  const done = l.items.filter(i=>i.done).length;
+  $('clear').disabled = !done;
+
+  $('filters').replaceChildren();
+  const used=[...new Set(l.items.filter(i=>!i.done).map(i=>i.cat))]; const af=$('allFilters');af.replaceChildren();for(const cat of ['Все',...categoryNames()]){const o=el('option',cat);o.value=cat;af.append(o)}af.value=filter;
+  for(const cat of [...new Set(['Все',...used,filter])]){
+    const b = el('button');
+    b.className='filter'; b.type='button';
+    b.setAttribute('aria-pressed', String(filter===cat));
+    b.append(vectorIcon('category', cat, 'thumb small'));
+    const label = el('span', cat); label.className='label';
+    b.append(label);
+    b.onclick = ()=>{if(busy||pending)return;filter=cat;render()};
+    $('filters').append(b);
+  }
+
+  const query=$('listSearch').hidden?'':normalize($('listSearch').value); const shown = l.items.filter(i=> (filter==='Все' || i.cat===filter)&&(!query||normalize(i.name+' '+(i.note||'')).includes(query))); $('undoBar').hidden=!undoRecord; $('undoDelete').disabled=busy||pending;
+  $('content').replaceChildren();
+  const groups = [false,true].filter(done=>shown.some(i=>!!i.done===done));
+  const rank = new Map(categoryNames().map((cat,index)=>[cat,index]));
+  const sorted = shown.slice().sort((a,b)=>(rank.get(a.cat)??999)-(rank.get(b.cat)??999)||String(a.cat).localeCompare(String(b.cat),'ru'));
+
+  for(const bought of groups){
+    const s = el('section');
+    s.className='flat-list';
+    let target=s;
+    if(bought){
+      s.className='purchased flat-list';
+      const heading=el('h2','Купленные товары');
+      s.append(heading);
+    }
+    s.setAttribute('aria-label',bought?'Купленные товары':'Покупки');
+    const ul = el('ul');
+
+    for(const i of sorted.filter(item => !!item.done===bought)){
+      const li = el('li'); if(i.done)li.className='done';
+      const c = el('input'); c.type='checkbox'; c.checked=i.done; c.setAttribute('aria-label', i.name);
+      c.onchange = ()=>{if(busy||pending||shoppingReadOnly()){c.checked=i.done;return;}i.done=c.checked;save()};
+      const icon=el('button');icon.type='button';icon.className='category-trigger';
+      icon.title=i.cat||'Прочее';icon.setAttribute('aria-label','Выбрать категорию: '+i.name+' · '+icon.title);icon.setAttribute('aria-haspopup','dialog');
+      icon.append(vectorIcon('category',i.cat||'Прочее','thumb'));icon.onclick=()=>openCategory(l.id,i.id);
+      const n = el('span', i.name); n.className='grow';n.tabIndex=0;n.setAttribute('role','button');n.setAttribute('aria-label','Редактировать '+i.name);n.onclick=()=>openItem(l.id,i.id);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openItem(l.id,i.id)}};if(i.note)n.append(el('small',i.note));
+      const q = el('small', i.qty || '');
+      const actions = el('div'); actions.className='actions';
+      const edit = el('button','✎'); edit.className='light'; edit.setAttribute('aria-label','Редактировать '+i.name);
+      edit.onclick = ()=>openItem(l.id,i.id);
+      const del=el('button');del.type='button';del.className='light delete-item';del.title='Удалить из списка';del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>';del.setAttribute('aria-label','Удалить '+i.name);
+      del.onclick=()=>{if(busy||pending||shoppingReadOnly())return;undoRecord={list:l.id,item:structuredClone(i),index:l.items.indexOf(i),scope:family?.id||'local'};l.items=l.items.filter(x=>x.id!==i.id);save()};
+      li.append(c,n,q,icon);
+      if(bought){actions.append(del);li.append(actions);}
+      ul.append(li);
+    }
+    target.append(ul);
+    $('content').append(s);
+  }
+
+  if(!shown.length){
+    const p = el('p', l.items.length ? 'В этой категории пока нет покупок.' : 'Список пока пуст. Добавьте первую покупку.');
+    p.className='empty';
+    $('content').append(p);
+  }
+  applyReadOnly();
+}
+
+for(const x of [{name:'Коробка',key:'box'},...drinkEntries,{name:"Бокал вина",key:"wineglass"},{name:"Инструменты",key:"tools"},{name:"Для мангала",key:"grill"},{name:"Для строительства",key:"construction"},...baseEntries,...[{"name": "Готовое блюдо", "key": "meal"}, {"name": "Детская коляска", "key": "baby"}, {"name": "Аптечка", "key": "health"}, {"name": "Растение", "key": "garden"}, {"name": "Лапка", "key": "pet"}, {"name": "Снежинка", "key": "frozen"}, {"name": "Карандаш", "key": "stationery"}, {"name": "Конфета", "key": "candy"}, {"name": "Банка консервов", "key": "can"}, {"name": "Косметика", "key": "care"}, {"name": "Мясо", "key": "meat"}, {"name": "Рыба", "key": "fish"}, {"name": "Футболка", "key": "shirt"}, {"name": "Кекс", "key": "baking"}, {"name": "Лист", "key": "plant"}, {"name": "Перец чили", "key": "spice"}, {"name": "Бокал вина", "key": "wineglass"}, {"name": "Крупы", "key": "grain"}, {"name": "Спрей", "key": "cleaning"}, {"name": "Чашка кофе", "key": "coffee"}, {"name": "Ноутбук", "key": "electronics"}, {"name": "Помада", "key": "lipstick"}, {"name": "Сыр", "key": "cheese"}, {"name": "Орех", "key": "nuts"}, {"name": "Подарок", "key": "gift"}]]){const o=el('option',x.name);o.value=x.key;$('categoryIcon').append(o)}
+$('categoryIcon').onchange=categoryPreview;$('categoryCancel').onclick=resetCategory;categoryPreview();
+$('categoryForm').onsubmit=e=>{e.preventDefault();if(busy||pending||draft||readOnly())return;const name=$('categoryName').value.trim(),key=$('categoryIcon').value;if(!name||!Object.hasOwn(ICONS.product,key))return;if(['auto',...CATEGORY_ORDER].some(x=>x!==editingCategory&&normalize(x)===normalize(name))||categoryNames().some(x=>x!==editingCategory&&normalize(x)===normalize(name))){alert('Такая категория уже существует');return;}const old=editingCategory;state.categories=customCategories();if(old){const x=state.categories.find(c=>c.name===old);if(!x){resetCategory();alert('Категория уже изменена на другом устройстве');return;}x.name=name;x.key=key;for(const l of state.lists)for(const i of l.items)if(i.cat===old)i.cat=name;for(const i of state.catalog)if(i.cat===old)i.cat=name;if(filter===old)filter=name;}else state.categories.push({name,key});resetCategory();save()};
+const defaultIcon=el('option','Иконка категории');defaultIcon.value='';$('customIcon').append(defaultIcon);for(const x of [...drinkEntries,{name:"Бокал вина",key:"wineglass"},{name:"Инструменты",key:"tools"},{name:"Для мангала",key:"grill"},{name:"Для строительства",key:"construction"},...baseEntries,...[{"name": "Готовое блюдо", "key": "meal"}, {"name": "Детская коляска", "key": "baby"}, {"name": "Аптечка", "key": "health"}, {"name": "Растение", "key": "garden"}, {"name": "Лапка", "key": "pet"}, {"name": "Снежинка", "key": "frozen"}, {"name": "Карандаш", "key": "stationery"}, {"name": "Конфета", "key": "candy"}, {"name": "Банка консервов", "key": "can"}, {"name": "Косметика", "key": "care"}, {"name": "Мясо", "key": "meat"}, {"name": "Рыба", "key": "fish"}, {"name": "Футболка", "key": "shirt"}, {"name": "Кекс", "key": "baking"}, {"name": "Лист", "key": "plant"}, {"name": "Перец чили", "key": "spice"}, {"name": "Бокал вина", "key": "wineglass"}, {"name": "Крупы", "key": "grain"}, {"name": "Спрей", "key": "cleaning"}, {"name": "Чашка кофе", "key": "coffee"}, {"name": "Ноутбук", "key": "electronics"}, {"name": "Помада", "key": "lipstick"}, {"name": "Сыр", "key": "cheese"}, {"name": "Орех", "key": "nuts"}, {"name": "Подарок", "key": "gift"}]]){const o=el('option',x.name);o.value=x.key;$('customIcon').append(o)}
+$('customIcon').onchange=previewIcon;$('customCat').onchange=previewIcon;previewIcon();
+$('name').oninput=()=>{$('cat').value='auto';drawSuggestions()};
+$('catalogForm').onsubmit=e=>{e.preventDefault();if(busy||pending||draft||readOnly())return;const name=$('customName').value.trim();if(!name)return;state.catalog=state.catalog.filter(x=>normalize(x.name)!==normalize(name));state.catalog.push({name,cat:$('customCat').value,key:$('customIcon').value||null});$('customName').value='';save()};
+let undoRecord=null, editTarget=null, categoryTarget=null;
+function pickerCategories(){return [...new Set([...categoryNames().filter(x=>x!=='Прочее'),'Прочее'])];}
+function openCategory(list,id){
+ if(busy||pending||shoppingReadOnly())return;
+ const item=state.lists.find(l=>l.id===list)?.items.find(i=>i.id===id);if(!item)return;
+ categoryTarget={list,id,scope:family?.id||'local',userId:user?.id||null,cat:item.cat||'Прочее'};
+ $('categoryProduct').textContent=item.name;const choices=$('categoryChoices');choices.replaceChildren();
+ for(const cat of pickerCategories()){
+  const b=el('button');b.type='button';b.title=cat;b.setAttribute('aria-label',cat);b.setAttribute('aria-pressed',String(cat===categoryTarget.cat));
+  b.append(vectorIcon('category',cat,'thumb'));b.onclick=()=>chooseCategory(cat);choices.append(b);
+ }
+ $('categoryDialog').showModal();
+}
+function chooseCategory(cat){
+ if(busy||pending||shoppingReadOnly()||!categoryTarget)return;
+ const t=categoryTarget,item=state.lists.find(l=>l.id===t.list)?.items.find(i=>i.id===t.id);
+ if(!item||t.scope!==(family?.id||'local')||t.userId!==(user?.id||null)||(item.cat||'Прочее')!==t.cat||!pickerCategories().includes(cat)){
+  $('categoryDialog').close();alert('Товар или категория изменились. Откройте выбор снова.');return;
+ }
+ $('categoryDialog').close();if((item.cat||'Прочее')===cat)return;item.cat=cat;save();
+}
+$('categoryClose').onclick=()=>$('categoryDialog').close();
+$('categoryDialog').addEventListener('close',()=>{categoryTarget=null;});
+$('categoryDialog').addEventListener('click',e=>{if(e.target!==$('categoryDialog'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();});
+function qtyText(q,u){return [q.trim(),u].filter(Boolean).join(' ').slice(0,30)}
+function openItem(list,id){if(busy||pending||shoppingReadOnly())return;const item=state.lists.find(l=>l.id===list)?.items.find(i=>i.id===id);if(!item)return;editTarget={list,id,snapshot:JSON.stringify(item),scope:family?.id||'local'};$('editName').value=item.name;const m=(item.qty||'').match(/^(.*?)\s+(шт\.|г|кг|мл|л|уп\.|бут\.|пач\.)$/);$('editQty').value=m?m[1]:item.qty||'';$('editUnit').value=m?m[2]:'';$('editNote').value=item.note||'';$('editCat').replaceChildren();for(const cat of categoryNames()){const o=el('option',cat);o.value=cat;$('editCat').append(o)}$('editCat').value=item.cat;$('itemDialog').showModal()}
+$('editCancel').onclick=()=>$('itemDialog').close();
+$('editDelete').onclick=()=>{if(busy||pending||shoppingReadOnly()||!editTarget)return;const t=editTarget;const l=state.lists.find(l=>l.id===t.list);const i=l?.items.find(i=>i.id===t.id);if(!i||t.scope!==(family?.id||'local')||JSON.stringify(i)!==t.snapshot){$('itemDialog').close();alert('Товар изменён на другом устройстве. Откройте его снова.');return}undoRecord={list:l.id,item:structuredClone(i),index:l.items.indexOf(i),scope:family?.id||'local'};l.items=l.items.filter(x=>x.id!==i.id);$('itemDialog').close();save()};
+$('itemEdit').onsubmit=e=>{e.preventDefault();if(busy||pending||shoppingReadOnly()||!editTarget)return;const t=editTarget;const item=state.lists.find(l=>l.id===t.list)?.items.find(i=>i.id===t.id);if(!item||t.scope!==(family?.id||'local')||JSON.stringify(item)!==t.snapshot){$('itemDialog').close();alert('Товар изменён на другом устройстве. Откройте его снова.');return}const name=$('editName').value.trim();if(!name)return;item.name=name;item.qty=qtyText($('editQty').value,$('editUnit').value);item.cat=$('editCat').value;item.note=$('editNote').value.trim();$('itemDialog').close();save()};
+$('undoDelete').onclick=()=>{if(busy||pending||shoppingReadOnly()||!undoRecord)return;const r=undoRecord;const l=state.lists.find(l=>l.id===r.list);if(r.scope!==(family?.id||'local')||!l){undoRecord=null;render();return}if(!l.items.some(i=>i.id===r.item.id))l.items.splice(Math.min(r.index,l.items.length),0,r.item);undoRecord=null;save()};
+$('toggleSearch').onclick=()=>{const f=$('listSearch'),opening=f.hidden;f.value='';f.hidden=!opening;f.disabled=!opening;$('toggleSearch').setAttribute('aria-expanded',String(opening));$('toggleSearch').querySelector('span').textContent=opening?'Закрыть поиск':'Поиск покупок';render();if(opening)f.focus();};$('listSearch').oninput=render;$('allFilters').onchange=()=>{filter=$('allFilters').value;render()};
+$('add').onsubmit=e=>{e.preventDefault();if(busy||pending||shoppingReadOnly())return;const n=$('name').value.trim();if(!n)return;const qty=qtyText($('qty').value,$('unit').value);const cat=$('cat').value;const l=current();const old=l.items.find(i=>normalize(i.name)===normalize(n)&&!i.done)||l.items.find(i=>normalize(i.name)===normalize(n));if(old){if(!confirm(old.done?'Вернуть товар в покупки?':'Товар уже есть. Обновить количество?'))return;old.done=false;if(qty)old.qty=qty;if(cat!=='auto')old.cat=cat;}else{l.items.push({id:uid(),name:n,qty,cat:cat==='auto'?autoCategory(n):cat,done:false,createdAt:new Date().toISOString()})}$('name').value='';$('qty').value='';$('unit').value='';$('cat').value='auto';$('listSearch').value='';filter='Все';save()};
+$('lists').onchange = e => {state.active=e.target.value; filter='Все'; if(family)render();else save()};
+$('newList').onclick = ()=>{
+  if(busy||pending||draft||readOnly())return;
+  const name = prompt('Название списка'); if(!name?.trim()) return;
+  const id = uid(); state.lists.push({id,name:name.trim().slice(0,60),items:[]}); state.active=id; save();
+};
+$('clear').onclick = null;
+$('share').onclick = async()=>{
+  const l = current();
+  const text = l.name + '\n' + l.items.filter(i=>!i.done).map(i=>'• '+i.name+(i.qty?' — '+i.qty:'')).join('\n');
+  try{ if(navigator.share) await navigator.share({text}); else { await navigator.clipboard.writeText(text); alert('Список скопирован'); } }
+  catch(e){ if(e.name!=='AbortError') alert('Не удалось отправить список'); }
+};
+let db=null, user=null, family=null, busy=false, pending=false, authReady=false, authChecking=false;
+let pullTask=null, cloudEpoch=0, familyKnown=false, profileDirty=false, profileEditing=false, rosterReady=true;
+let sessionExpired=false;
+let authVerified=false, initTask=null, authSessionTask=null, explicitLogout=false;
+function deadline(p,ms=24000){let t;return Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(new Error("Истекло время ожидания сети")),ms);})]).finally(()=>clearTimeout(t));}
+async function boundedFetch(input,options={}){const c=new AbortController();const upstream=options.signal||(input instanceof Request?input.signal:null);const abort=()=>c.abort();if(upstream?.aborted)abort();else upstream?.addEventListener("abort",abort,{once:true});const t=setTimeout(abort,21000);try{return await fetch(input,{...options,signal:c.signal});}finally{clearTimeout(t);upstream?.removeEventListener("abort",abort);}}
+const AUTH_KEY='he-ru-auth-v1';
+const RU_URL='https://functions.yandexcloud.net/d4etvgch542si79ol7re';
+const TEST_CODE_KEY='he-ru-test-code-v1';
+let testCode='';
+try{testCode=localStorage.getItem(TEST_CODE_KEY)||''}catch{}
+function apiError(message,code,status){const e=new Error(message);e.code=code;e.status=status;return e;}
+function createRuClient(){
+ let callback=null;
+ const getStored=()=>{try{return JSON.parse(localStorage.getItem(AUTH_KEY))||null}catch{return null}};
+ function store(s,event){
+   if(s)localStorage.setItem(AUTH_KEY,JSON.stringify(s));else localStorage.removeItem(AUTH_KEY);
+   if(callback&&event)callback(event,s);
+ }
+ async function call(action,args={},useSession=true){
+   const headers={'Content-Type':'application/json','X-Hvatay-Test-Code':testCode};
+   const t=getStored()?.access_token;
+   if(useSession&&t)headers.Authorization='Bearer '+t;
+   const resp=await boundedFetch(RU_URL,{method:'POST',headers,body:JSON.stringify({action,args}),cache:'no-store',credentials:'omit'});
+   let j;try{j=await resp.json()}catch{throw apiError('Сервер временно недоступен','NETWORK',resp.status);}
+   if(!resp.ok||j.error){const code=j.error?.code==='AUTH_INVALID'?'PGRST301':j.error?.code;throw apiError(j.error?.message||'Сервер временно недоступен',code,resp.status);}
+   if(!Object.hasOwn(j,'data'))throw Error('Некорректный ответ сервера');
+   return j.data;
+ }
+ async function wrapped(fn){try{return {data:await fn(),error:null}}catch(error){return {data:null,error}}}
+ return {
+   health:()=>call('health',{},false),
+   rpc:(name,args)=>wrapped(()=>call(name,args)),
+   auth:{
+     onAuthStateChange:fn=>{callback=fn},
+     signUp:creds=>wrapped(async()=>{const d=await call('auth.signup',{email:creds.email,password:creds.password},false);store(d.session,'SIGNED_IN');return d;}),
+     signInWithPassword:creds=>wrapped(async()=>{const d=await call('auth.login',creds,false);store(d.session,'SIGNED_IN');return d;}),
+     getSession:()=>wrapped(async()=>{const s=getStored();if(!s)return {session:null};const d=await call('auth.session');store(d.session);return d;}),
+     updateUser:params=>wrapped(async()=>{const d=await call('auth.profile',{name:params.data.he_display_name});const s=getStored();if(s)store({...s,user:d.user});return d;}),
+     signOut:()=>wrapped(async()=>{await call('auth.logout');store(null,'SIGNED_OUT');return {};})
+   }
+ };
+}
+
+const SNAP_KEY='he-ru-family-confirmed-v1';
+let snapshotAt=null, showingSnapshot=false, snapshotFailed=false, libraryTask=null;
+let draft=null, draftConflict=false, draftWriteFailed=false;
+const draftKey=who=>'he-ru-pending-v1:'+who;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const canonical=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+
+const same=(a,b)=>a===undefined||b===undefined?a===b:canonical(a)===canonical(b);
+const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+function mergeFamily(base,local,remote){
+ const conflicts=[];
+ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:undefined;
+ function conflict(path,l){conflicts.push(path);return l;}
+ function keyed(b,l,r,path,kind){
+  if(![b,l,r].every(a=>Array.isArray(a)&&a.every(x=>obj(x)&&typeof x.id==='string'&&x.id)&&new Set(a.map(x=>x.id)).size===a.length))return conflict(path,l);
+  const maps=[b,l,r].map(a=>new Map(a.map(x=>[x.id,x]))),out=[];
+  for(const id of new Set([...r,...l,...b].map(x=>x.id))){const [bv,lv,rv]=maps.map(m=>m.get(id));const label=(lv||rv||bv)?.name||id;const v=walk(bv,lv,rv,path+' / '+label,kind);if(v!==undefined)out.push(v);}
+  if(kind==='item'){
+   const addedL=l.filter(x=>!maps[0].has(x.id)),addedR=r.filter(x=>!maps[0].has(x.id));
+   for(const a of addedL)for(const z of addedR)if(a.id!==z.id&&normalize(a.name||'')===normalize(z.name||''))conflicts.push(path+' / '+a.name+' (добавлен дважды)');
+  }return out;
+ }
+ function walk(b,l,r,path,kind){
+  if(same(l,r))return l;if(same(b,l))return r;if(same(b,r))return l;
+  if(b===undefined||l===undefined||r===undefined)return conflict(path,l);
+  if(obj(b)&&obj(l)&&obj(r)){
+   const out=Object.create(null);
+   for(const k of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){
+    const [bv,lv,rv]=[b,l,r].map(x=>own(x,k));let v;
+    if(kind==='root'&&k==='active')v=rv??lv;
+    else if(kind==='root'&&k==='lists')v=keyed(bv,lv,rv,'Списки','list');
+    else if(kind==='list'&&k==='items')v=keyed(bv,lv,rv,path,'item');
+    else v=walk(bv,lv,rv,path+' / '+({name:'название',qty:'количество',done:'галочка',cat:'категория',note:'заметка'}[k]||k),'field');
+    if(v!==undefined)out[k]=v;
+   }return out;
+  }return conflict(path,l);
+ }
+ if(![base,local,remote].every(x=>obj(x)&&Array.isArray(x.lists)&&x.lists.length))return {conflicts:['Нет исходной копии списка']};
+ const result=walk(base,local,remote,'Данные','root');
+ if(!result.lists?.length)conflicts.push('Нет списков');
+ else if(!result.lists.some(l=>l.id===result.active))result.active=result.lists[0].id;
+ return {payload:clone(result),conflicts:[...new Set(conflicts)]};
+}
+function draftBase(d){if(d.base)return d.base;const x=readSnapshot(d.userId);return x?.family?.id===d.familyId&&x.family.revision===d.revision?x.family.payload:null;}
+function conflictNotice(text){draftConflict=true;status(text+' Черновик сохранён. Откройте настройки.');}
+
+function readDraft(who){try{const x=JSON.parse(localStorage.getItem(draftKey(who)));return x?.userId===who&&typeof x.familyId==='string'&&Number.isSafeInteger(x.revision)&&Array.isArray(x.payload?.lists)&&x.payload.lists.length?x:null;}catch{return null;}}
+function dropDraft(who){try{localStorage.removeItem(draftKey(who));return true;}catch{return false;}}
+function shoppingReadOnly(){return !authReady||(!family&&readOnly())||draftConflict||draftWriteFailed;}
+function persistEdit(){if(!user||!family||shoppingReadOnly()){state=clone(draft?.payload||family.payload);render();return;}const who=user.id;const {invite,payload,...meta}=family;const next={userId:who,familyId:family.id,revision:draft?.revision??family.revision,meta:draft?.meta||meta,base:draft?draftBase(draft):clone(family.payload),payload:clone(state)};try{localStorage.setItem(draftKey(who),JSON.stringify(next));draft=next;draftWriteFailed=false;}catch{state=clone(draft?.payload||family.payload);draftWriteFailed=true;undoRecord=null;status('Изменение не сохранено: недоступна память телефона.');render();controls();return;}cloudEpoch++;render();controls();if(navigator.onLine&&db&&authVerified&&familyKnown)pushCloud();else status('Изменения сохранены на телефоне. Ожидаем подключения.');}
+function readOnly(){return !authReady || (!!user&&(!familyKnown||!navigator.onLine));}
+function readSnapshot(who){try{const x=JSON.parse(localStorage.getItem(SNAP_KEY));return x?.userId===who&&typeof x.family?.id==='string'&&Array.isArray(x.family?.payload?.lists)&&x.family.payload.lists.length?x:null;}catch{return null;}}
+function clearSnapshot(){try{localStorage.removeItem(SNAP_KEY);}catch{} snapshotAt=null;showingSnapshot=false;snapshotFailed=false;}
+function cacheFamily(f){if(!user)return;if(!f){clearSnapshot();return;}try{const {invite,...safe}=f;localStorage.setItem(SNAP_KEY,JSON.stringify({userId:user.id,at:Date.now(),family:safe}));snapshotAt=Date.now();snapshotFailed=false;}catch{snapshotFailed=true;}showingSnapshot=false;}
+function cachedSession(){try{const x=JSON.parse(localStorage.getItem(AUTH_KEY));return x?.user?.id&&x.refresh_token?x:null;}catch{return null;}}
+function showCached(who){const x=readSnapshot(who);draft=readDraft(who);draftConflict=false;draftWriteFailed=false;if(draft){const f=x?.family?.id===draft.familyId&&x.family.revision===draft.revision?x.family:{...draft.meta,id:draft.familyId,revision:draft.revision,payload:clone(draft.payload)};snapshotAt=x?.at||null;showingSnapshot=true;accept(f);state=clone(draft.payload);render();controls();return true;}if(!x)return false;snapshotAt=x.at;showingSnapshot=true;accept(x.family);return true;}
+// Only show a prominent sync notice when a save takes longer than usual.
+// Storage, conflict handling and edit locks are deliberately unchanged.
+let syncBannerTimer=null, syncBannerSince=null;
+const SYNC_BANNER_DELAY=1500;
+function updateSyncBanner(){
+ const ro=readOnly(), ban=$('offlineBanner');
+ const urgent=draftWriteFailed||draftConflict||snapshotFailed||ro||(!navigator.onLine&&!!draft);
+ const waiting=!!draft&&!urgent;
+ const cancel=()=>{if(syncBannerTimer!==null){clearTimeout(syncBannerTimer);syncBannerTimer=null;}};
+ if(waiting){
+  if(syncBannerSince===null)syncBannerSince=Date.now();
+  const left=SYNC_BANNER_DELAY-(Date.now()-syncBannerSince);
+  if(left>0&&ban.hidden){if(syncBannerTimer===null)syncBannerTimer=setTimeout(()=>{syncBannerTimer=null;updateSyncBanner();},left);return;}
+ }else syncBannerSince=null;
+ cancel();
+ const message=draftWriteFailed?'Не удалось сохранить изменение в памяти телефона. Предыдущие данные сохранены. Повторите подключение.':draftConflict?'Есть конфликт изменений. Ваш черновик сохранён. Откройте настройки.':snapshotFailed?'Не удалось сохранить копию на устройстве. Проверьте свободное место.':draft?(busy?'Синхронизируем сохранённые изменения…':'Изменения сохранены на телефоне. Ожидают синхронизации.'):(ro?(family?'Нет связи или проверяем подключение. Можно редактировать покупки на телефоне.':(!authReady?'Проверяем вход…':'Нет связи с сервером. Изменения временно недоступны.')):'');
+ ban.dataset.offline=String(ro||draftConflict||draftWriteFailed||snapshotFailed);
+ if(ban.textContent!==message)ban.textContent=message;
+ ban.hidden=!message;
+}
+function applyReadOnly(){const ro=readOnly(), locked=shoppingReadOnly()||busy||pending, adminLocked=ro||busy||pending||!!draft||draftWriteFailed;updateSyncBanner();
+ const items='#add input,#add select,#add button,#content button,#content input,#undoDelete,#itemEdit input,#itemEdit select,#itemEdit textarea,#itemEdit button:not(#editCancel),#categoryChoices button';
+ const admin='#newList,#catalogForm input,#catalogForm select,#catalogForm button,#customEntries button,#categoryForm input,#categoryForm select,#categoryForm button,#categoryEntries button';
+ for(const x of document.querySelectorAll(items))x.disabled=locked;for(const x of document.querySelectorAll(admin))x.disabled=adminLocked;$('lists').disabled=busy||pending;$('clear').disabled=true;}
+
+function enableCachedSession(){const session=cachedSession();if(!session||(!readSnapshot(session.user.id)&&!readDraft(session.user.id)))return false;if(user?.id&&user.id!==session.user.id)return false;authReady=true;applySession(session);familyKnown=false;showingSnapshot=true;controls();status(draft?'Изменения сохранены на телефоне.':'Нет связи. Показана последняя сохранённая копия.');return true;}
+
+const displayName=u=>typeof u?.user_metadata?.he_display_name==='string'?u.user_metadata.he_display_name.trim().slice(0,40):'';
+function profileControls(){
+ const name=displayName(user);const input=$('profileName');
+ const editing=!!user&&(!name||profileEditing);
+ $('profileForm').hidden=!editing;
+ $('profileSummary').hidden=!user||editing||!name;
+ $('savedProfileName').textContent=name;
+ $('editProfile').disabled=busy||pending||!!draft||!user||readOnly();
+ $('cancelProfile').hidden=!name;
+ $('cancelProfile').disabled=busy;
+ if(!profileDirty&&document.activeElement!==input)input.value=name;
+ $('saveProfile').disabled=busy||pending||!!draft||!user||readOnly();
+ $('profilePrompt').hidden=!user||!!name;
+ $('createFamily').disabled=busy||pending||!familyKnown||!name;
+ $('joinFamily').disabled=busy||pending||!familyKnown||!name;
+ $('familyCheck').hidden=!user||!!family||familyKnown;
+ if(user&&!name&&!profileDirty&&!$('profileStatus').textContent)$('profileStatus').textContent='Укажите имя, чтобы семья видела, кто вы.';
+ const root=$('familyMembers');root.replaceChildren();if(!family)return;
+ if(!Array.isArray(family.roster)){root.append(el('small',rosterReady?'Загружаем имена участников…':'Имена появятся после установки обновления базы.'));return;}
+ for(const m of family.roster){const n=m.is_me?name||m.name:m.name;const label=typeof n==='string'&&n.trim()?n.trim().slice(0,40):'Имя не указано';const row=el('div');row.className='family-member';const avatar=el('span',label==='Имя не указано'?'?':Array.from(label)[0].toLocaleUpperCase('ru'));avatar.className='member-avatar';avatar.setAttribute('aria-hidden','true');const info=el('div');info.className='member-info';info.append(el('strong',label),el('small',[m.is_me?'Вы':null,m.owner?'Владелец семьи':'Участник'].filter(Boolean).join(' · ')));row.append(avatar,info);root.append(row);}
+}
+$('profileName').addEventListener('input',()=>{profileDirty=true;$('profileStatus').textContent='';});
+$('editProfile').onclick=()=>{if(!user||busy||pending||readOnly())return;profileEditing=true;profileDirty=false;$('profileName').value=displayName(user);$('profileStatus').textContent='';profileControls();$('profileName').focus();};
+$('cancelProfile').onclick=()=>{if(busy)return;profileEditing=false;profileDirty=false;$('profileName').value=displayName(user);$('profileStatus').textContent='';profileControls();$('editProfile').focus();};
+$('profilePrompt').onclick=()=>{settingsView(true);$('profileName').focus();};
+$('profileForm').onsubmit=async e=>{e.preventDefault();if(!user||!db||busy||pending||draft||readOnly())return;const name=$('profileName').value.trim();if(!name||name.length>40){$('profileStatus').textContent='Введите имя (до 40 символов).';return;}const who=user.id;busy=true;cloudEpoch++;lockEdits(true);controls();$('profileStatus').textContent='Сохраняем имя…';try{const {data,error}=await db.auth.updateUser({data:{he_display_name:name}});if(error)throw error;if(user?.id!==who)return;user=data.user;profileDirty=false;profileEditing=false;$('profileName').value=displayName(user);$('profileStatus').textContent='Имя сохранено.';}catch(e){if(user?.id===who)$('profileStatus').textContent='Не удалось сохранить имя. Проверьте подключение и повторите.';}finally{busy=false;controls();if(!pending)lockEdits(false);if(user)pull();}};
+
+const personal=()=>{try{return JSON.parse(localStorage.getItem(storageKey))||{active:'home',lists:[{id:'home',name:'Домой',items:[]}],catalog:[]}}catch{return {active:'home',lists:[{id:'home',name:'Домой',items:[]}],catalog:[]}}};
+const status=t=>{$('cloudStatus').textContent=t};
+function lockEdits(lock){if(lock){for(const x of document.querySelectorAll('#add input,#add select,#add button,#lists,#newList,#content button,#content input,#clear,#catalogForm input,#catalogForm select,#catalogForm button,#customEntries button,#categoryForm input,#categoryForm select,#categoryForm button,#categoryEntries button,#undoDelete,#itemEdit input,#itemEdit select,#itemEdit textarea,#itemEdit button:not(#editCancel),#categoryChoices button'))x.disabled=true;}else{render();}}
+function controls(){ $('authBox').hidden=(!!user&&!sessionExpired)||!authReady; $('login').disabled=busy||!authReady; $('signup').disabled=busy||!authReady||sessionExpired; $('accountBox').hidden=!user; $('account').textContent=user?.email||''; $('noFamily').hidden=!!family||!familyKnown; $('familyBox').hidden=!family; $('inviteFamily').hidden=!family?.owner; $('rotateInvite').hidden=!family?.owner; $('leaveFamily').hidden=!!family?.owner; $('memberCount').textContent=family?'Участников: '+family.members:''; for(const id of ['retrySave','copyDraft','discardDraft']){$(id).hidden=!draft;$(id).disabled=busy||(id!=='copyDraft'&&!navigator.onLine);} $('logout').disabled=busy||pending; $('leaveFamily').disabled=busy||pending||readOnly(); $('logout').disabled=busy||pending||!!draft||readOnly(); $('leaveFamily').disabled=busy||pending||!!draft||readOnly(); $('inviteFamily').disabled=readOnly()||!!draft; $('rotateInvite').disabled=readOnly()||!!draft; profileControls();applyReadOnly(); }
+async function rpc(name,args={}){const {data,error}=await deadline(Promise.resolve(db.rpc(name,args)));if(error){if(error.code==='PGRST301'||error.code==='PGRST303'||/JWT expired|invalid JWT|invalid token/i.test(error.message||''))authVerified=false;throw error;}return data;}
+function accept(f,confirmed=false){cloudEpoch++;if(f&&family?.id===f.id&&!Array.isArray(f.roster)&&Array.isArray(family.roster))f={...f,roster:family.roster};if((family?.id||'local')!==(f?.id||'local'))undoRecord=null;const active=state.active;family=f;if(f){state=clone(f.payload);state.catalog=state.catalog||[];if(state.lists.some(l=>l.id===active))state.active=active; $('notice').textContent='Семейный список · общие данные';}else{state=personal();state.catalog=state.catalog||[];$('notice').textContent='Личный список · данные на устройстве';}if(confirmed)cacheFamily(f);render();controls();}
+async function readFamily(){try{let f=await rpc('he_get_with_names');if(f?.owner&&f.id===family?.id&&family.invite&&!f.invite)f={...f,invite:family.invite};rosterReady=true;return f;}catch(e){if(e.code!=='PGRST202'&&e.code!=='42883')throw e;rosterReady=false;return rpc('he_get');}}
+function pull(){if(!db||!authVerified||!user||busy||pending||!navigator.onLine)return Promise.resolve(false);if(draft)return draftConflict?Promise.resolve(false):pushCloud();if(pullTask)return pullTask;const who=user.id,epoch=cloudEpoch;
+ const task=(async()=>{try{const f=await readFamily();if(busy||pending||user?.id!==who||cloudEpoch!==epoch)return false;familyKnown=true;draftWriteFailed=false;$('retryAuth').hidden=true;if(!f||!family||f.id!==family.id||f.revision!==family.revision){if(f||family)accept(f,true);else{cacheFamily(null);controls();}}else{family=f;cacheFamily(f);controls();}status(f?'Синхронизировано':'Создайте семью или присоединитесь');return true;}catch(e){if(user?.id===who&&cloudEpoch===epoch){familyKnown=false;showingSnapshot=!!family;$('retryAuth').hidden=false;controls();status(family?'Нет связи. Показана последняя сохранённая копия.':'Нет связи с сервером. Повторите подключение.');}return false;}})();
+ pullTask=task;task.finally(()=>{if(pullTask===task)pullTask=null;});return task;}
+async function pushCloud(manual=false){if(busy||!draft||!family||!db||!authVerified||!user||!navigator.onLine||(draftConflict&&!manual))return false;const d=clone(draft),who=user.id;cloudEpoch++;busy=true;pending=true;lockEdits(true);controls();status('Сохраняем изменения…');
+ try{
+ let f=null;
+ for(let attempt=0;attempt<3;attempt++){
+  const remote=await readFamily();if(user?.id!==who)return false;familyKnown=true;
+  if(!remote||remote.id!==d.familyId){conflictNotice('Семья недоступна.');return false;}
+  if(same(remote.payload,d.payload)){f=remote;break;}
+  if(remote.revision<d.revision){conflictNotice('Версия сервера старее локальной копии.');return false;}
+  let target=d.payload;
+  if(remote.revision!==d.revision){const base=draftBase(d);if(!base){conflictNotice('Нет исходной копии для безопасного объединения.');return false;}const m=mergeFamily(base,d.payload,remote.payload);if(m.conflicts.length){conflictNotice('Конфликт: '+m.conflicts.slice(0,3).join('; ')+'.');return false;}target=m.payload;}
+  if(same(remote.payload,target)){f=remote;break;}
+  // Write via compare-and-swap. Another device may save between read and write.
+  try{const saved=await rpc('he_save',{p_id:d.familyId,p_revision:remote.revision,p_payload:target});if(user?.id!==who)return false;if(!saved||saved.id!==d.familyId||!same(saved.payload,target))throw Error('Сервер не подтвердил данные');f=saved;break;}
+  catch(e){if(!/Conflict or access denied|Conflict/i.test(e.message||''))throw e;}
+ }
+ if(user?.id!==who)return false;
+ if(!f){status('Список активно изменяется на другом устройстве. Повторим синхронизацию.');return false;}
+ cacheFamily(f);if(snapshotFailed||!dropDraft(who)){conflictNotice('Сервер принял данные, но не удалось обновить локальное хранилище.');return false;}
+ draft=null;draftConflict=false;draftWriteFailed=false;pending=false;accept(f,true);status('Синхронизировано');return true;
+ }catch(e){if(user?.id===who){familyKnown=false;showingSnapshot=true;status('Изменения сохранены на телефоне. Не удалось синхронизировать.');}return false;}
+ finally{busy=false;pending=false;controls();render();}}
+$('retrySave').onclick=()=>pushCloud(true);
+const backupBtn=el('button','Скачать резервную копию списка');backupBtn.type='button';backupBtn.className='light';$('cloudStatus').after(backupBtn);
+backupBtn.onclick=()=>{const payload=clone(state);const blob=new Blob([JSON.stringify({format:'hvatay-shopping-backup-v1',exportedAt:new Date().toISOString(),unsynced:!!draft,payload},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='hvatay-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);};
+
+$('copyDraft').onclick=async()=>{if(!draft)return;try{await navigator.clipboard.writeText(JSON.stringify(draft.payload));status('Черновик скопирован');}catch{const blob=new Blob([JSON.stringify(draft.payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='hvatay-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Черновик подготовлен для скачивания');}};
+$('discardDraft').onclick=async()=>{if(busy||!draft||!user||!navigator.onLine||!confirm('Удалить локальный черновик и загрузить список с сервера? Несинхронизированные изменения будут потеряны.'))return;const who=user.id;cloudEpoch++;busy=true;controls();try{const f=await readFamily();if(user?.id!==who)return;cacheFamily(f);if(snapshotFailed||!dropDraft(who))throw Error('Не удалось обновить хранилище');draft=null;draftConflict=false;draftWriteFailed=false;pending=false;familyKnown=true;accept(f,true);status('Загружена общая версия');}catch(e){status('Не удалось загрузить общую версию. Черновик сохранён.');}finally{busy=false;controls();render();}};
+
+async function action(fn,reauth=false){if(!db||busy||pending||((!sessionExpired||!reauth)&&(draft||readOnly()))||!navigator.onLine)return;cloudEpoch++;busy=true;lockEdits(true);controls();try{await fn();}catch(e){status(e.message||String(e));}finally{busy=false;controls();if(!pending)lockEdits(false);if(user)pull();}}
+const homeUrl=location.origin+location.pathname.replace(/index\.html$/,'');
+const invitation=new URLSearchParams(location.search).get('invite');if(invitation){$('inviteCode').value=invitation;const clean=new URL(location.href);clean.searchParams.delete('invite');history.replaceState(null,'',clean.href);try{sessionStorage.setItem('he-ru-invite-v1',invitation)}catch{};}else {try{$('inviteCode').value=sessionStorage.getItem('he-ru-invite-v1')||''}catch{}};
+$('signupOk').onclick=()=>$('signupDialog').close();
+function credentials(){const email=$('email');if(!email.value.trim()||!email.checkValidity())throw Error('Введите корректную электронную почту');return {email:email.value.trim(),password:$('password').value};}
+$('signup').onclick=()=>action(async()=>{const c=credentials();if(c.password.length<8)throw Error('Пароль должен содержать минимум 8 символов');const {data,error}=await db.auth.signUp({...c,options:{emailRedirectTo:homeUrl}});if(error)throw error;$('password').value='';if(data.session){status('Тестовый аккаунт создан. Подтверждение почты пока отключено.');}else{throw Error('Сервер не подтвердил регистрацию');}});
+$('login').onclick=()=>action(async()=>{const c=credentials();if(sessionExpired&&user&&c.email.toLowerCase()!==user.email.toLowerCase())throw Error('Войдите в тот же аккаунт, чтобы сохранить черновик');const {error}=await db.auth.signInWithPassword(c);if(error)throw error;$('password').value='';status('Вход выполнен');},true);
+$('logout').onclick=()=>action(async()=>{if(swReg?.pushManager){const sub=await swReg.pushManager.getSubscription();if(sub){await sub.unsubscribe();}}explicitLogout=true;try{const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;clearSnapshot();authVerified=true;applySession(null);status('Вы вышли');}finally{explicitLogout=false;}});
+$('createFamily').onclick=()=>action(async()=>{if(!user||family||!familyKnown||!displayName(user))return;if(!confirm('Скопировать ваши личные списки в новую семейную группу?'))return;accept(await rpc('he_create',{p_payload:state}),true);status('Семья создана');});
+$('joinFamily').onclick=()=>action(async()=>{if(!user||family||!familyKnown||!displayName(user))return;let code=$('inviteCode').value.trim();try{code=new URL(code).searchParams.get('invite')||code}catch{}if(!confirm('Открыть семейные списки? Личные останутся на этом устройстве.'))return;accept(await rpc('he_join',{p_invite:code}),true);sessionStorage.removeItem('he-ru-invite-v1');status('Вы присоединились');});
+$('rotateInvite').onclick=()=>action(async()=>{if(!confirm('Старая ссылка перестанет работать. Создать новую?'))return;accept(await rpc('he_rotate'),true);status('Новая ссылка создана');});
+$('inviteFamily').onclick=async()=>{if(!family?.invite){status('Нажмите «Новая ссылка», затем поделитесь приглашением.');return;}const url=homeUrl+'?invite='+family.invite;try{if(navigator.share)await navigator.share({title:'Хватай Еду — приглашение',url});else{await navigator.clipboard.writeText(url);status('Ссылка скопирована');}}catch(e){if(e.name!=='AbortError')status('Не удалось отправить ссылку');}};
+$('leaveFamily').onclick=()=>action(async()=>{if(!confirm('Выйти из семейной группы?'))return;await rpc('he_leave');accept(null,true);status('Вы вышли из семьи');});
+function applySession(session,preserveSnapshot=false){const old=user?.id;user=session?.user||null;if(old!==user?.id){familyKnown=false;profileDirty=false;profileEditing=false;$('profileName').value=displayName(user);$('profileStatus').textContent='';pending=false;draft=null;draftConflict=false;draftWriteFailed=false;if(old&&old!==user?.id&&!preserveSnapshot)clearSnapshot();if(user&&!showCached(user.id)){showingSnapshot=false;accept(null);}else if(!user){if(!preserveSnapshot)clearSnapshot();else{showingSnapshot=false;snapshotAt=null;}accept(null);}lockEdits(false);}controls();}
+function acceptAuthResult(session){if(session?.user){sessionExpired=false;authReady=true;authVerified=true;$('retryAuth').hidden=true;applySession(session);if(navigator.onLine)pull();}else if(user&&cachedSession()?.user?.id===user.id&&!explicitLogout){authVerified=false;familyKnown=false;controls();$('retryAuth').hidden=false;status('Проверяем вход. Семейная копия сохранена.');}else{authReady=true;authVerified=true;applySession(null,!explicitLogout);$('retryAuth').hidden=true;status('Войдите или зарегистрируйтесь');}}
+async function restoreAuth(){if(!db||authChecking||busy)return;authChecking=true;try{if(!authReady)enableCachedSession();if(!navigator.onLine){familyKnown=false;controls();return;}if(!authSessionTask){const task=Promise.resolve().then(()=>db.auth.getSession());authSessionTask=task;task.then(()=>{if(authSessionTask===task)authSessionTask=null;},()=>{if(authSessionTask===task)authSessionTask=null;});}const {data,error}=await deadline(authSessionTask);if(error)throw error;acceptAuthResult(data.session);}catch(e){if(e.code==='PGRST301'&&user){sessionExpired=true;authReady=true;$('email').value=user.email;status('Сессия истекла. Введите пароль того же аккаунта.');}authVerified=false;familyKnown=false;if(!user)enableCachedSession();status(sessionExpired?'Сессия истекла. Введите пароль того же аккаунта.':family?'Нет связи. Семейные покупки доступны на телефоне.':'Не удалось проверить вход. Проверьте интернет и повторите подключение.');$('retryAuth').hidden=false;controls();}finally{authChecking=false;}}
+function initCloud(){
+ if(!authReady)enableCachedSession();
+ if(!testCode){status('Откройте настройки и введите код доступа к тесту.');$('retryAuth').hidden=true;controls();return Promise.resolve();}
+ if(!navigator.onLine){familyKnown=false;controls();return Promise.resolve();}
+ if(initTask)return initTask;
+ const task=(async()=>{try{
+  if(!db){const candidate=createRuClient();await candidate.health();db=candidate;
+   db.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='SIGNED_OUT'&&explicitLogout)return;acceptAuthResult(session);},0);});
+   $('testAccessStatus').textContent='Российский сервер подключён';}
+  await restoreAuth();
+ }catch(e){authVerified=false;familyKnown=false;db=null;if(!user)enableCachedSession();$('testAccessStatus').textContent=e.message||'Не удалось подключиться';status(family?'Нет связи. Семейные покупки доступны на телефоне.':'Нет связи с сервером. Проверьте код и интернет.');$('retryAuth').hidden=false;controls();}})();
+ initTask=task;task.finally(()=>{if(initTask===task)initTask=null;});return task;
+}
+$('testCodeSave').onclick=async()=>{
+ const code=$('testCode').value.trim();
+ if(code.length<24){$('testAccessStatus').textContent='Введите полный код доступа.';return;}
+ if(busy||pending||initTask){$('testAccessStatus').textContent='Дождитесь завершения текущего подключения.';return;}
+ try{localStorage.setItem(TEST_CODE_KEY,code);testCode=code;$('testCode').value='';db=null;authVerified=false;await initCloud();}
+ catch(e){$('testAccessStatus').textContent='Не удалось сохранить код на телефоне.';}
+};
+window.addEventListener('offline',()=>{familyKnown=false;if(user){showingSnapshot=!!family;status(draft?'Изменения сохранены на телефоне.':'Нет связи. Покупки можно редактировать на телефоне.');}controls();});
+function reconnect(){if(!navigator.onLine||document.hidden||busy)return;if(!db||!authVerified||!authReady)initCloud();else if(user)pull();}
+window.addEventListener('online',reconnect);window.addEventListener('focus',reconnect);document.addEventListener('visibilitychange',reconnect);
+setInterval(()=>{if(document.hidden||!navigator.onLine)return;if(db&&authVerified&&authReady){if(user)pull();}},12000);
+setInterval(()=>{if(!db||!authVerified||!authReady)reconnect();},12000);
+$('retryAuth').onclick=()=>{draftWriteFailed=false;initCloud();};
+let swReg=null;
+$('checkUpdate').onclick=async()=>{try{if(busy||pending||draft)throw Error('Сначала синхронизируйте изменения');$('updateStatus').textContent='Проверяем…';const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Файл версии недоступен');const v=await r.json();if(swReg)await swReg.update();if(v.version==='1.0.0-ru-test.1'){$('updateStatus').textContent='Установлена актуальная версия';return;}$('updateStatus').textContent='Найдена версия '+v.version;if(confirm('Обновить приложение?')){if(busy||pending||draft)throw Error('Сначала синхронизируйте изменения');const u=new URL(location.href);u.searchParams.set('v',v.version);location.replace(u.href)}}catch(e){$('updateStatus').textContent=e.message}};
+
+let shoppingScroll=0;
+function settingsView(open){$('navShopping').setAttribute('aria-current',open?'false':'page');$('navSettings').setAttribute('aria-current',open?'page':'false');const wasOpen=!$('settingsScreen').hidden;if(open&&!wasOpen)shoppingScroll=window.scrollY;$('shoppingScreen').hidden=open;$('settingsScreen').hidden=!open;$('openSettings').setAttribute('aria-expanded',String(open));if(open){window.scrollTo(0,0);$('settingsTitle').focus({preventScroll:true});}else if(wasOpen){window.scrollTo(0,shoppingScroll);$('openSettings').focus({preventScroll:true});}}
+$('openSettings').onclick=()=>settingsView($('settingsScreen').hidden);
+$('closeSettings').onclick=()=>settingsView(false);
+$('navShopping').onclick=()=>settingsView(false);$('navSettings').onclick=()=>settingsView(true);$('shareMain').onclick=()=>$('share').click();
+// Draft recovery actions remain available in Settings; avoid duplicate in-list notices.
+
+// Pull-to-refresh synchronizes data, never reloads the document or discards pending changes.
+let refreshing=false, pullHide=null, gesture=null;
+function pullMessage(text,kind='ready',hide=0){clearTimeout(pullHide);const x=$('pullIndicator');x.dataset.state=kind;$('pullText').textContent=text;x.hidden=false;if(hide)pullHide=setTimeout(()=>{x.hidden=true;},hide);}
+async function refreshShopping(){if(refreshing)return;if(busy||pending){pullMessage('Сначала завершите сохранение','ready',2500);return;}refreshing=true;pullMessage('Обновляем покупки…','loading');try{if(!db||!authReady){await initCloud();}if(busy||pending){pullMessage('Сначала завершите сохранение','ready',2500);return;}if(!user){if(!authReady)pullMessage('Нет связи с сервером','ready',2500);else{render();pullMessage('Личный список обновлён','ready',1800);}return;}let ok=await pull();if(!ok&&!busy&&!pending)ok=await pull();pullMessage(ok?'Список обновлён':'Не удалось обновить. Повторите позже','ready',2200);}catch{pullMessage('Не удалось обновить. Повторите позже','ready',2200);}finally{refreshing=false;}}
+$('refreshFallback').onclick=refreshShopping;
+const surface=$('shoppingScreen');
+surface.addEventListener('touchstart',e=>{gesture=null;if(refreshing||e.touches.length!==1||window.scrollY>2||e.target.closest('input,textarea,select,button,dialog'))return;const t=e.touches[0];gesture={x:t.clientX,y:t.clientY,d:0,active:false};},{passive:true});
+surface.addEventListener('touchmove',e=>{if(!gesture||e.touches.length!==1){gesture=null;return;}const t=e.touches[0],dy=t.clientY-gesture.y,dx=Math.abs(t.clientX-gesture.x);if(!gesture.active&&(dy< -8||dx>Math.max(14,dy))){gesture=null;return;}if(dy>12&&!gesture.active&&window.scrollY<=2)gesture.active=true;if(!gesture.active)return;if(e.cancelable)e.preventDefault();gesture.d=Math.max(0,dy);pullMessage(gesture.d>=75?'Отпустите для обновления':'Потяните вниз для обновления');},{passive:false});
+surface.addEventListener('touchend',()=>{const g=gesture;gesture=null;if(!g?.active)return;if(g.d>=75)refreshShopping();else $('pullIndicator').hidden=true;},{passive:true});
+surface.addEventListener('touchcancel',()=>{gesture=null;if(!refreshing)$('pullIndicator').hidden=true;},{passive:true});
+$('navShopping').setAttribute('aria-current','page');if(!enableCachedSession())render();initCloud();
+if(!testCode || invitation || $('inviteCode').value)settingsView(true);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'/hvatay-edu-ru-test/',updateViaCache:'none'}).then(r=>{swReg=r;r.update().catch(()=>{})}).catch(()=>{});
+}
+</script>
+</body>
+</html>
