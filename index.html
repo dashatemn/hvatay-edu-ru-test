@@ -236,16 +236,16 @@ html[data-theme=dark] #categoryChoices button{background:#e8e7f7}html[data-theme
 <div id="settingsScreen" class="settings-panel" hidden><div class="settings-head"><button id="closeSettings" type="button" class="back" aria-label="Назад к покупкам">←</button><h1 tabindex="-1" id="settingsTitle">Настройки</h1></div><p class="settings-hint">Аккаунт, семья и параметры приложения</p>
 <section>
   <h2>Личный кабинет и семейный доступ</h2>
-  <div id="testAccess"><p class="settings-hint">Закрытый российский тест. Не используйте настоящую почту или рабочие пароли.</p><label for="testCode">Код доступа к тесту</label><input id="testCode" type="password" autocomplete="off" placeholder="Введите полученный код" style="width:100%"><button id="testCodeSave" type="button">Подключить</button><p id="testAccessStatus" role="status"></p></div><p id="cloudStatus" role="status">Проверяем подключение…</p>
+  <div id="testAccess"><p class="settings-hint">Закрытый российский тест. Не используйте настоящую почту или рабочие пароли.</p><div id="testAccessFields"><label for="testCode">Код доступа к тесту</label><input id="testCode" type="password" autocomplete="off" placeholder="Введите полученный код" style="width:100%"><button id="testCodeSave" type="button">Подключить</button></div><p id="testAccessStatus" role="status"></p><button id="testAccessEdit" type="button" class="light" hidden>Изменить код доступа</button></div><p id="cloudStatus" role="status">Проверяем подключение…</p>
   <div id="authBox" hidden><input id="email" type="email" placeholder="Имя@example.test" autocomplete="email" style="width:100%;margin-bottom:8px"><input id="password" type="password" placeholder="Пароль (от 8 символов)" autocomplete="current-password" style="width:100%"><div class="row"><button id="login" type="button">Войти</button><button id="signup" type="button">Зарегистрироваться</button></div><small id="authHint">Используйте вымышленный адрес на .test и новый тестовый пароль. Почта пока не отправляется.</small></div><button id="retryAuth" class="light" hidden type="button">Повторить подключение</button>
   <div id="accountBox" hidden><p id="account"></p><div id="profileSummary" hidden><div class="profile-summary-text"><small>Ваше имя</small><strong id="savedProfileName"></strong></div><button id="editProfile" type="button" class="light" aria-label="Изменить имя"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L20 8l-4-4L5 15z"/></svg> Изменить</button></div><form id="profileForm" autocomplete="off" hidden><label for="profileName">Ваше имя в семье</label><input id="profileName" name="family_display_name" autocomplete="off" required maxlength="40" placeholder="Как вас зовут?"><button type="submit" id="saveProfile">Сохранить имя</button><button id="cancelProfile" type="button" class="light" hidden>Отмена</button></form><p id="profileStatus" role="status"></p><div id="familyCheck" hidden class="muted">Проверяем семейный доступ. Повторите подключение, если сервер недоступен.</div><div id="noFamily"><button id="createFamily">Создать семью из моих списков</button><p><input id="inviteCode" placeholder="Код приглашения" style="width:100%"></p><button id="joinFamily" class="light">Присоединиться</button></div><div id="familyBox" hidden><p id="memberCount"></p><div id="familyMembers" aria-label="Участники семьи"></div><button id="inviteFamily">Поделиться приглашением</button><button id="rotateInvite" class="light">Новая ссылка</button><button id="leaveFamily" class="light">Выйти из семьи</button><p><button id="retrySave" hidden>Повторить сохранение</button><button id="copyDraft" hidden class="light">Скопировать несохранённые данные</button><button id="discardDraft" hidden class="light">Загрузить общую версию</button></p></div><button id="logout" class="light">Выйти из аккаунта</button></div>
   <button id="share" class="light" hidden>Отправить список текстом</button>
 </section>
-<section><h2>Уведомления</h2><p class="settings-hint">В этом тесте пока недоступны. Подключим на следующем этапе.</p></section><section><h2>Категории</h2><details id="categorySettings"><summary>Мои категории · добавить / изменить</summary><form id="categoryForm" class="catalog-form"><input id="categoryName" required maxlength="40" placeholder="Название категории"><select id="categoryIcon" aria-label="Иконка категории"></select><div id="categoryPreview"></div><button>Сохранить категорию</button><button type="button" class="light" id="categoryCancel">Отмена</button></form><div id="categoryEntries"></div></details></section><section>
+<section><h2>Уведомления</h2><p class="settings-hint">Когда другой участник добавляет покупки, приходит уведомление. Названия товаров на экране блокировки не показываются.</p><p id="pushStatus" role="status" aria-live="polite">Проверяем доступность…</p><div class="row" style="flex-wrap:wrap"><button id="pushEnable" type="button" hidden>Включить уведомления</button><button id="pushDisable" type="button" class="light" hidden>Отключить</button><button id="pushTest" type="button" class="light" hidden>Отправить тестовое уведомление</button><button id="pushRetry" type="button" class="light" hidden>Проверить ещё раз</button></div></section><section><h2>Категории</h2><details id="categorySettings"><summary>Мои категории · добавить / изменить</summary><form id="categoryForm" class="catalog-form"><input id="categoryName" required maxlength="40" placeholder="Название категории"><select id="categoryIcon" aria-label="Иконка категории"></select><div id="categoryPreview"></div><button>Сохранить категорию</button><button type="button" class="light" id="categoryCancel">Отмена</button></form><div id="categoryEntries"></div></details></section><section>
   <h2><span id="libIcon"></span>Встроенная библиотека</h2>
   <p class="catalog-note">Добавляйте свои продукты, выбирайте категорию и готовую векторную миниатюру. Они будут появляться в подсказках.</p><details><summary>Мой каталог</summary><form id="catalogForm" class="catalog-form"><input id="customName" required maxlength="100" placeholder="Название продукта"><select id="customCat" aria-label="Категория продукта"></select><select id="customIcon" aria-label="Миниатюра продукта"></select><div id="iconPreview"></div><button>Сохранить продукт</button></form><div id="customEntries"></div></details>
 </section>
-<section><h2>Оформление</h2><label for="appearance">Цветовая тема</label><select id="appearance" style="width:100%;margin-top:8px"><option value="system">Как на телефоне</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></section><section><h2>Обновления</h2><p>Установлена версия 1.0.0-ru-test.2</p><button id="checkUpdate" class="light">Проверить обновления</button><p id="updateStatus" role="status"></p></section></div><nav id="bottomNav" aria-label="Навигация"><button id="navShopping" type="button">▤ Покупки</button><button id="navSettings" type="button">⚙ Настройки</button></nav><dialog id="itemDialog"><form id="itemEdit" class="catalog-form"><h2>Карточка товара</h2><label>Название<input id="editName" required maxlength="100"></label><label>Количество<input id="editQty" maxlength="30"></label><label>Единица<select id="editUnit"><option value="">Ед.</option><option>шт.</option><option>г</option><option>кг</option><option>мл</option><option>л</option><option>уп.</option><option>бут.</option><option>пач.</option></select></label><label>Категория<select id="editCat"></select></label><label>Заметка<textarea id="editNote" maxlength="300" placeholder="Марка, пожелания, замена"></textarea></label><button>Сохранить</button><button type="button" class="light" id="editDelete">Удалить из списка</button><button type="button" class="light" id="editCancel">Отмена</button></form></dialog><dialog id="categoryDialog" aria-labelledby="categoryTitle"><div class="category-head"><div><h2 id="categoryTitle">Выбрать категорию</h2><p id="categoryProduct"></p></div><button id="categoryClose" type="button" class="light" aria-label="Закрыть выбор категории" autofocus>×</button></div><div id="categoryChoices" aria-label="Категории товаров"></div></dialog><dialog id="signupDialog" aria-labelledby="signupTitle"><div class="mail-icon" aria-hidden="true">✉</div><h2 id="signupTitle">Проверьте почту!</h2><p>Если для этого адреса требуется подтверждение, на <strong id="signupEmail"></strong> придёт письмо со ссылкой. Перейдите по ней и откройте приложение снова.</p><p class="muted">Не нашли письмо? Проверьте папку «Спам». Если аккаунт уже существует, попробуйте войти.</p><button id="signupOk" type="button">Понятно</button></dialog></main>
+<section><h2>Оформление</h2><label for="appearance">Цветовая тема</label><select id="appearance" style="width:100%;margin-top:8px"><option value="system">Как на телефоне</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></section><section><h2>Обновления</h2><p>Установлена версия 1.0.0-ru-test.3</p><button id="checkUpdate" class="light">Проверить обновления</button><p id="updateStatus" role="status"></p></section></div><nav id="bottomNav" aria-label="Навигация"><button id="navShopping" type="button">▤ Покупки</button><button id="navSettings" type="button">⚙ Настройки</button></nav><dialog id="itemDialog"><form id="itemEdit" class="catalog-form"><h2>Карточка товара</h2><label>Название<input id="editName" required maxlength="100"></label><label>Количество<input id="editQty" maxlength="30"></label><label>Единица<select id="editUnit"><option value="">Ед.</option><option>шт.</option><option>г</option><option>кг</option><option>мл</option><option>л</option><option>уп.</option><option>бут.</option><option>пач.</option></select></label><label>Категория<select id="editCat"></select></label><label>Заметка<textarea id="editNote" maxlength="300" placeholder="Марка, пожелания, замена"></textarea></label><button>Сохранить</button><button type="button" class="light" id="editDelete">Удалить из списка</button><button type="button" class="light" id="editCancel">Отмена</button></form></dialog><dialog id="categoryDialog" aria-labelledby="categoryTitle"><div class="category-head"><div><h2 id="categoryTitle">Выбрать категорию</h2><p id="categoryProduct"></p></div><button id="categoryClose" type="button" class="light" aria-label="Закрыть выбор категории" autofocus>×</button></div><div id="categoryChoices" aria-label="Категории товаров"></div></dialog><dialog id="signupDialog" aria-labelledby="signupTitle"><div class="mail-icon" aria-hidden="true">✉</div><h2 id="signupTitle">Проверьте почту!</h2><p>Если для этого адреса требуется подтверждение, на <strong id="signupEmail"></strong> придёт письмо со ссылкой. Перейдите по ней и откройте приложение снова.</p><p class="muted">Не нашли письмо? Проверьте папку «Спам». Если аккаунт уже существует, попробуйте войти.</p><button id="signupOk" type="button">Понятно</button></dialog></main>
 <script>
 if(location.origin !== 'https://dashatemn.github.io' || !['/hvatay-edu-ru-test/','/hvatay-edu-ru-test/index.html'].includes(location.pathname)) {
  document.body.textContent='Откройте приложение только по адресу https://dashatemn.github.io/hvatay-edu-ru-test/';
@@ -595,6 +595,14 @@ const RU_URL='https://functions.yandexcloud.net/d4etvgch542si79ol7re';
 const TEST_CODE_KEY='he-ru-test-code-v1';
 let testCode='';
 try{testCode=localStorage.getItem(TEST_CODE_KEY)||''}catch{}
+let testAccessEditing=!testCode;
+function testAccessView(){
+ $('testAccessFields').hidden=!testAccessEditing;
+ $('testAccessEdit').hidden=testAccessEditing||!testCode;
+}
+testAccessView();
+if(testCode)$('testAccessStatus').textContent='Код доступа сохранён. Проверяем подключение…';
+$('testAccessEdit').onclick=()=>{testAccessEditing=true;testAccessView();$('testCode').focus();};
 function apiError(message,code,status){const e=new Error(message);e.code=code;e.status=status;return e;}
 function createRuClient(){
  let callback=null;
@@ -741,7 +749,7 @@ $('profileForm').onsubmit=async e=>{e.preventDefault();if(!user||!db||busy||pend
 const personal=()=>{try{return JSON.parse(localStorage.getItem(storageKey))||{active:'home',lists:[{id:'home',name:'Домой',items:[]}],catalog:[]}}catch{return {active:'home',lists:[{id:'home',name:'Домой',items:[]}],catalog:[]}}};
 const status=t=>{$('cloudStatus').textContent=t};
 function lockEdits(lock){if(lock){for(const x of document.querySelectorAll('#add input,#add select,#add button,#lists,#newList,#content button,#content input,#clear,#catalogForm input,#catalogForm select,#catalogForm button,#customEntries button,#categoryForm input,#categoryForm select,#categoryForm button,#categoryEntries button,#undoDelete,#itemEdit input,#itemEdit select,#itemEdit textarea,#itemEdit button:not(#editCancel),#categoryChoices button'))x.disabled=true;}else{render();}}
-function controls(){ $('authBox').hidden=(!!user&&!sessionExpired)||!authReady; $('login').disabled=busy||!authReady; $('signup').disabled=busy||!authReady||sessionExpired; $('accountBox').hidden=!user; $('account').textContent=user?.email||''; $('noFamily').hidden=!!family||!familyKnown; $('familyBox').hidden=!family; $('inviteFamily').hidden=!family?.owner; $('rotateInvite').hidden=!family?.owner; $('leaveFamily').hidden=!!family?.owner; $('memberCount').textContent=family?'Участников: '+family.members:''; for(const id of ['retrySave','copyDraft','discardDraft']){$(id).hidden=!draft;$(id).disabled=busy||(id!=='copyDraft'&&!navigator.onLine);} $('logout').disabled=busy||pending; $('leaveFamily').disabled=busy||pending||readOnly(); $('logout').disabled=busy||pending||!!draft||readOnly(); $('leaveFamily').disabled=busy||pending||!!draft||readOnly(); $('inviteFamily').disabled=readOnly()||!!draft; $('rotateInvite').disabled=readOnly()||!!draft; profileControls();applyReadOnly(); }
+function controls(){ $('authBox').hidden=(!!user&&!sessionExpired)||!authReady; $('login').disabled=busy||!authReady; $('signup').disabled=busy||!authReady||sessionExpired; $('accountBox').hidden=!user; $('account').textContent=user?.email||''; $('noFamily').hidden=!!family||!familyKnown; $('familyBox').hidden=!family; $('inviteFamily').hidden=!family?.owner; $('rotateInvite').hidden=!family?.owner; $('leaveFamily').hidden=!!family?.owner; $('memberCount').textContent=family?'Участников: '+family.members:''; for(const id of ['retrySave','copyDraft','discardDraft']){$(id).hidden=!draft;$(id).disabled=busy||(id!=='copyDraft'&&!navigator.onLine);} $('logout').disabled=busy||pending; $('leaveFamily').disabled=busy||pending||readOnly(); $('logout').disabled=busy||pending||!!draft||readOnly(); $('leaveFamily').disabled=busy||pending||!!draft||readOnly(); $('inviteFamily').disabled=readOnly()||!!draft; $('rotateInvite').disabled=readOnly()||!!draft; profileControls();applyReadOnly(); if(!$('settingsScreen').hidden)updatePushUI(); }
 async function rpc(name,args={}){const {data,error}=await deadline(Promise.resolve(db.rpc(name,args)));if(error){if(error.code==='PGRST301'||error.code==='PGRST303'||/JWT expired|invalid JWT|invalid token/i.test(error.message||''))authVerified=false;throw error;}return data;}
 function accept(f,confirmed=false){cloudEpoch++;if(f&&family?.id===f.id&&!Array.isArray(f.roster)&&Array.isArray(family.roster))f={...f,roster:family.roster};if((family?.id||'local')!==(f?.id||'local'))undoRecord=null;const active=state.active;family=f;if(f){state=clone(f.payload);state.catalog=state.catalog||[];if(state.lists.some(l=>l.id===active))state.active=active; $('notice').textContent='Семейный список · общие данные';}else{state=personal();state.catalog=state.catalog||[];$('notice').textContent='Личный список · данные на устройстве';}if(confirmed)cacheFamily(f);render();controls();}
 async function readFamily(){try{let f=await rpc('he_get_with_names');if(f?.owner&&f.id===family?.id&&family.invite&&!f.invite)f={...f,invite:family.invite};rosterReady=true;return f;}catch(e){if(e.code!=='PGRST202'&&e.code!=='42883')throw e;rosterReady=false;return rpc('he_get');}}
@@ -783,7 +791,7 @@ $('signupOk').onclick=()=>$('signupDialog').close();
 function credentials(){const email=$('email');if(!email.value.trim()||!email.checkValidity())throw Error('Введите корректную электронную почту');return {email:email.value.trim(),password:$('password').value};}
 $('signup').onclick=()=>action(async()=>{const c=credentials();if(c.password.length<8)throw Error('Пароль должен содержать минимум 8 символов');const {data,error}=await db.auth.signUp({...c,options:{emailRedirectTo:homeUrl}});if(error)throw error;$('password').value='';if(data.session){status('Тестовый аккаунт создан. Подтверждение почты пока отключено.');}else{throw Error('Сервер не подтвердил регистрацию');}});
 $('login').onclick=()=>action(async()=>{const c=credentials();if(sessionExpired&&user&&c.email.toLowerCase()!==user.email.toLowerCase())throw Error('Войдите в тот же аккаунт, чтобы сохранить черновик');const {error}=await db.auth.signInWithPassword(c);if(error)throw error;$('password').value='';status('Вход выполнен');},true);
-$('logout').onclick=()=>action(async()=>{if(swReg?.pushManager){const sub=await swReg.pushManager.getSubscription();if(sub){await sub.unsubscribe();}}explicitLogout=true;try{const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;clearSnapshot();authVerified=true;applySession(null);status('Вы вышли');}finally{explicitLogout=false;}});
+$('logout').onclick=()=>action(async()=>{if(swReg?.pushManager){try{const sub=await swReg.pushManager.getSubscription();if(sub){try{await rpc('push.disable',{endpoint:sub.endpoint});}catch{}await sub.unsubscribe();}}catch{}}explicitLogout=true;try{const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;clearSnapshot();authVerified=true;applySession(null);status('Вы вышли');}finally{explicitLogout=false;}});
 $('createFamily').onclick=()=>action(async()=>{if(!user||family||!familyKnown||!displayName(user))return;if(!confirm('Скопировать ваши личные списки в новую семейную группу?'))return;accept(await rpc('he_create',{p_payload:state}),true);status('Семья создана');});
 $('joinFamily').onclick=()=>action(async()=>{if(!user||family||!familyKnown||!displayName(user))return;let code=$('inviteCode').value.trim();try{code=new URL(code).searchParams.get('invite')||code}catch{}if(!confirm('Открыть семейные списки? Личные останутся на этом устройстве.'))return;accept(await rpc('he_join',{p_invite:code}),true);sessionStorage.removeItem('he-ru-invite-v1');status('Вы присоединились');});
 $('rotateInvite').onclick=()=>action(async()=>{if(!confirm('Старая ссылка перестанет работать. Создать новую?'))return;accept(await rpc('he_rotate'),true);status('Новая ссылка создана');});
@@ -794,22 +802,24 @@ function acceptAuthResult(session){if(session?.user){sessionExpired=false;authRe
 async function restoreAuth(){if(!db||authChecking||busy)return;authChecking=true;try{if(!authReady)enableCachedSession();if(!navigator.onLine){familyKnown=false;controls();return;}if(!authSessionTask){const task=Promise.resolve().then(()=>db.auth.getSession());authSessionTask=task;task.then(()=>{if(authSessionTask===task)authSessionTask=null;},()=>{if(authSessionTask===task)authSessionTask=null;});}const {data,error}=await deadline(authSessionTask);if(error)throw error;acceptAuthResult(data.session);}catch(e){if(e.code==='PGRST301'&&user){sessionExpired=true;authReady=true;$('email').value=user.email;status('Сессия истекла. Введите пароль того же аккаунта.');}authVerified=false;familyKnown=false;if(!user)enableCachedSession();status(sessionExpired?'Сессия истекла. Введите пароль того же аккаунта.':family?'Нет связи. Семейные покупки доступны на телефоне.':'Не удалось проверить вход. '+(e.message||'Повторите подключение.'));$('retryAuth').hidden=false;controls();}finally{authChecking=false;}}
 function initCloud(){
  if(!authReady)enableCachedSession();
- if(!testCode){status('Откройте настройки и введите код доступа к тесту.');$('retryAuth').hidden=true;controls();return Promise.resolve();}
+ if(!testCode){testAccessEditing=true;testAccessView();status('Откройте настройки и введите код доступа к тесту.');$('retryAuth').hidden=true;controls();return Promise.resolve();}
  if(!navigator.onLine){familyKnown=false;controls();return Promise.resolve();}
  if(initTask)return initTask;
  const task=(async()=>{try{
   if(!db){const candidate=createRuClient();await candidate.health();db=candidate;
    db.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='SIGNED_OUT'&&explicitLogout)return;acceptAuthResult(session);},0);});
-   $('testAccessStatus').textContent='Российский сервер подключён';}
+   try{localStorage.setItem(TEST_CODE_KEY,testCode);$('testAccessStatus').textContent='Российский сервер подключён';}
+   catch{$('testAccessStatus').textContent='Сервер подключён. Браузер не сохранил код доступа.';}
+   $('testCode').value='';testAccessEditing=false;testAccessView();}
   await restoreAuth();
- }catch(e){authVerified=false;familyKnown=false;db=null;if(!user)enableCachedSession();$('testAccessStatus').textContent=e.message||'Не удалось подключиться';status(family?'Нет связи. Семейные покупки доступны на телефоне.':'Нет связи с сервером. Проверьте код и интернет.');$('retryAuth').hidden=false;controls();}})();
+ }catch(e){authVerified=false;familyKnown=false;db=null;if(!user)enableCachedSession();if(e.code==='TEST_CODE'){testAccessEditing=true;testAccessView();$('testAccessStatus').textContent='Код доступа не принят. Введите его ещё раз.';}else $('testAccessStatus').textContent=e.message||'Не удалось подключиться';status(family?'Нет связи. Семейные покупки доступны на телефоне.':'Нет связи с сервером. Проверьте код и интернет.');$('retryAuth').hidden=false;controls();}})();
  initTask=task;task.finally(()=>{if(initTask===task)initTask=null;});return task;
 }
 $('testCodeSave').onclick=async()=>{
  const code=$('testCode').value.trim();
  if(code.length<24){$('testAccessStatus').textContent='Введите полный код доступа.';return;}
  if(busy||pending||initTask){$('testAccessStatus').textContent='Дождитесь завершения текущего подключения.';return;}
- try{localStorage.setItem(TEST_CODE_KEY,code);testCode=code;$('testCode').value='';db=null;authVerified=false;await initCloud();}
+ try{testCode=code;db=null;authVerified=false;await initCloud();}
  catch(e){$('testAccessStatus').textContent='Не удалось сохранить код на телефоне.';}
 };
 window.addEventListener('offline',()=>{familyKnown=false;if(user){showingSnapshot=!!family;status(draft?'Изменения сохранены на телефоне.':'Нет связи. Покупки можно редактировать на телефоне.');}controls();});
@@ -819,10 +829,97 @@ setInterval(()=>{if(document.hidden||!navigator.onLine)return;if(db&&authVerifie
 setInterval(()=>{if(!db||!authVerified||!authReady)reconnect();},12000);
 $('retryAuth').onclick=()=>{draftWriteFailed=false;initCloud();};
 let swReg=null;
-$('checkUpdate').onclick=async()=>{try{if(busy||pending||draft)throw Error('Сначала синхронизируйте изменения');$('updateStatus').textContent='Проверяем…';const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Файл версии недоступен');const v=await r.json();if(swReg)await swReg.update();if(v.version==='1.0.0-ru-test.2'){$('updateStatus').textContent='Установлена актуальная версия';return;}$('updateStatus').textContent='Найдена версия '+v.version;if(confirm('Обновить приложение?')){if(busy||pending||draft)throw Error('Сначала синхронизируйте изменения');const u=new URL(location.href);u.searchParams.set('v',v.version);location.replace(u.href)}}catch(e){$('updateStatus').textContent=e.message}};
+// Push settings belong to this installed browser/device, not the family data.
+let pushContext='',pushPublicKey='',pushRegistered=false,pushWorking=false,pushChecked=false,pushMessage='';
+const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(/Macintosh/.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1);
+const installedApp=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function pushSupported(){return 'Notification' in window&&!!swReg?.pushManager&&!!swReg.active;}
+function pushIdentity(){return user&&family&&authVerified&&familyKnown&&db?user.id+'|'+family.id+'|'+(cachedSession()?.access_token||''):'';}
+function resetPushContext(key){pushContext=key;pushPublicKey='';pushRegistered=false;pushChecked=false;pushMessage='';}
+function updatePushUI(){
+ const id=pushIdentity();if(id!==pushContext)resetPushContext(id);
+ const p=$('pushStatus'),enable=$('pushEnable'),disable=$('pushDisable'),test=$('pushTest'),retry=$('pushRetry');
+ enable.hidden=disable.hidden=test.hidden=retry.hidden=true;
+ if(appleMobile&&!installedApp()){p.textContent='На iPhone откройте приложение с экрана «Домой». Добавьте его через меню «Поделиться» → «На экран Домой».';return;}
+ if(!('serviceWorker' in navigator)){p.textContent='Этот браузер не поддерживает уведомления приложения.';return;}
+ if(!swReg||!swReg.active){p.textContent='Проверяем поддержку уведомлений…';return;}
+ if(!pushSupported()){p.textContent='Этот браузер не поддерживает уведомления для приложения. Попробуйте обычное окно браузера.';return;}
+ if(!navigator.onLine){p.textContent='Нет интернета. Подключитесь для настройки уведомлений.';return;}
+ if(!id){p.textContent='Войдите в аккаунт и подключитесь к семье.';return;}
+ if(Notification.permission==='denied'){p.textContent='Уведомления запрещены. Разрешите их в настройках телефона или браузера.';disable.hidden=!(pushRegistered);disable.disabled=pushWorking;return;}
+ p.textContent=pushMessage||(pushRegistered?'Уведомления включены на этом устройстве.':pushPublicKey?'Уведомления выключены.':'Проверяем доступность уведомлений…');
+ if(!pushChecked&&!pushWorking&&!busy&&!pending){void refreshPush();return;}
+ enable.hidden=!pushPublicKey||pushRegistered;
+ disable.hidden=!pushRegistered;
+ test.hidden=!pushRegistered;
+ retry.hidden=pushWorking||(!pushChecked&&!pushMessage)||(!pushMessage&&pushRegistered);
+ enable.disabled=disable.disabled=test.disabled=retry.disabled=pushWorking||busy||pending;
+}
+async function refreshPush(){
+ const id=pushIdentity();if(!id||pushWorking||!pushSupported()||!navigator.onLine)return;
+ pushWorking=true;pushChecked=true;pushMessage='Проверяем уведомления…';updatePushUI();
+ try{
+  const {publicKey}=await rpc('push.config');
+  if(pushIdentity()!==id)return;
+  pushPublicKey=publicKey;
+  const sub=await swReg.pushManager.getSubscription();
+  const registered=sub?await rpc('push.status',{endpoint:sub.endpoint}):{enabled:false};
+  if(pushIdentity()===id){pushRegistered=!!registered.enabled;pushMessage='';}
+ }catch(e){if(pushIdentity()===id){pushRegistered=false;pushMessage=e.message||'Не удалось проверить уведомления.';}}
+ finally{pushWorking=false;updatePushUI();}
+}
+function keyBytes(key){return Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-key.length%4)%4)),c=>c.charCodeAt(0));}
+function equalBytes(a,b){return a&&b&&a.length===b.length&&a.every((x,i)=>x===b[i]);}
+$('pushEnable').onclick=async()=>{
+ const id=pushIdentity();if(!id||!pushPublicKey||pushWorking||!pushSupported())return;
+ pushWorking=true;pushMessage='Подключаем уведомления…';updatePushUI();
+ try{
+  // Call directly from the user's click, before awaiting other operations.
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted')throw Error('Разрешите уведомления на этом устройстве.');
+  if(pushIdentity()!==id)throw Error('Аккаунт изменился. Повторите подключение.');
+  const key=keyBytes(pushPublicKey);
+  let sub=await swReg.pushManager.getSubscription();
+  const existing=sub?.options?.applicationServerKey;
+  if(sub&&existing&&!equalBytes(new Uint8Array(existing),key)){try{await rpc('push.disable',{endpoint:sub.endpoint});}catch{}await sub.unsubscribe();sub=null;}
+  if(!sub)sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+  if(pushIdentity()!==id)throw Error('Аккаунт изменился. Повторите подключение.');
+  const result=await rpc('push.enable',{subscription:sub.toJSON()});
+  if(pushIdentity()===id){pushRegistered=!!result.enabled;pushMessage=pushRegistered?'Уведомления включены на этом устройстве.':'';}
+ }catch(e){if(pushIdentity()===id)pushMessage=e.message||'Не удалось подключить уведомления.';}
+ finally{pushWorking=false;updatePushUI();}
+};
+$('pushDisable').onclick=async()=>{
+ const id=pushIdentity();if(!id||pushWorking||!pushSupported())return;
+ pushWorking=true;pushMessage='Отключаем уведомления…';updatePushUI();
+ try{
+  const sub=await swReg.pushManager.getSubscription();
+  if(sub){await rpc('push.disable',{endpoint:sub.endpoint});await sub.unsubscribe();}
+  if(pushIdentity()===id){pushRegistered=false;pushMessage='Уведомления отключены.';}
+ }catch(e){if(pushIdentity()===id)pushMessage=e.message||'Не удалось отключить уведомления.';}
+ finally{pushWorking=false;updatePushUI();}
+};
+$('pushTest').onclick=async()=>{
+ const id=pushIdentity();if(!id||!pushRegistered||pushWorking)return;
+ pushWorking=true;pushMessage='Отправляем тестовое уведомление…';updatePushUI();
+ try{
+  const sub=await swReg.pushManager.getSubscription();
+  if(!sub)throw Error('Подписка недоступна. Проверьте настройки.');
+  const r=await rpc('push.test',{endpoint:sub.endpoint});
+  if(pushIdentity()===id){
+   if(r.accepted)pushMessage='Сервис уведомлений принял тест. Проверьте, появился ли баннер.';
+   else if([404,410].includes(r.status)){try{await rpc('push.disable',{endpoint:sub.endpoint});await sub.unsubscribe();}catch{}pushRegistered=false;pushMessage='Подписка устарела. Включите уведомления снова.';}
+   else pushMessage='Уведомление не принято'+(r.status?' (HTTP '+r.status+')':'')+'. Повторите через 30 секунд.';
+  }
+ }catch(e){if(pushIdentity()===id)pushMessage=e.message||'Не удалось отправить тест.';}
+ finally{pushWorking=false;updatePushUI();}
+};
+$('pushRetry').onclick=()=>{pushChecked=false;pushMessage='';updatePushUI();};
+$('checkUpdate').onclick=async()=>{try{if(busy||pending||draft)throw Error('Сначала синхронизируйте изменения');$('updateStatus').textContent='Проверяем…';const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Файл версии недоступен');const v=await r.json();if(swReg)await swReg.update();if(v.version==='1.0.0-ru-test.3'){$('updateStatus').textContent='Установлена актуальная версия';return;}$('updateStatus').textContent='Найдена версия '+v.version;if(confirm('Обновить приложение?')){if(busy||pending||draft)throw Error('Сначала синхронизируйте изменения');const u=new URL(location.href);u.searchParams.set('v',v.version);location.replace(u.href)}}catch(e){$('updateStatus').textContent=e.message}};
 
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type==='HE_RU_PUSH_REFRESH'){settingsView(false);reconnect();}});
 let shoppingScroll=0;
-function settingsView(open){$('navShopping').setAttribute('aria-current',open?'false':'page');$('navSettings').setAttribute('aria-current',open?'page':'false');const wasOpen=!$('settingsScreen').hidden;if(open&&!wasOpen)shoppingScroll=window.scrollY;$('shoppingScreen').hidden=open;$('settingsScreen').hidden=!open;$('openSettings').setAttribute('aria-expanded',String(open));if(open){window.scrollTo(0,0);$('settingsTitle').focus({preventScroll:true});}else if(wasOpen){window.scrollTo(0,shoppingScroll);$('openSettings').focus({preventScroll:true});}}
+function settingsView(open){$('navShopping').setAttribute('aria-current',open?'false':'page');$('navSettings').setAttribute('aria-current',open?'page':'false');const wasOpen=!$('settingsScreen').hidden;if(open&&!wasOpen)shoppingScroll=window.scrollY;$('shoppingScreen').hidden=open;$('settingsScreen').hidden=!open;$('openSettings').setAttribute('aria-expanded',String(open));if(open){window.scrollTo(0,0);$('settingsTitle').focus({preventScroll:true});updatePushUI();}else if(wasOpen){window.scrollTo(0,shoppingScroll);$('openSettings').focus({preventScroll:true});}}
 $('openSettings').onclick=()=>settingsView($('settingsScreen').hidden);
 $('closeSettings').onclick=()=>settingsView(false);
 $('navShopping').onclick=()=>settingsView(false);$('navSettings').onclick=()=>settingsView(true);$('shareMain').onclick=()=>$('share').click();
@@ -840,7 +937,7 @@ surface.addEventListener('touchend',()=>{const g=gesture;gesture=null;if(!g?.act
 surface.addEventListener('touchcancel',()=>{gesture=null;if(!refreshing)$('pullIndicator').hidden=true;},{passive:true});
 $('navShopping').setAttribute('aria-current','page');if(!enableCachedSession())render();initCloud();
 if(!testCode || invitation || $('inviteCode').value)settingsView(true);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'/hvatay-edu-ru-test/',updateViaCache:'none'}).then(r=>{swReg=r;r.update().catch(()=>{})}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'/hvatay-edu-ru-test/',updateViaCache:'none'}).then(async r=>{swReg=r;r.update().catch(()=>{});await navigator.serviceWorker.ready;updatePushUI();}).catch(()=>{$('pushStatus').textContent='Не удалось подготовить уведомления. Обновите приложение.';});
 }
 </script>
 </body>
